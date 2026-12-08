@@ -9,8 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>try{var t=localStorage.getItem("animoba-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{if(matchMedia("(prefers-reduced-motion:reduce)").matches||location.hash.length>1||sessionStorage.getItem("animoba-splash"))document.documentElement.classList.add("nosplash")}catch(e){}</script>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sp"><span class="mark">TA</span><b>THE ANIMOBA</b><i></i></div></div>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="bar">
@@ -36,10 +38,20 @@
     <label class="field"><span>Series</span>
       <select id="series"><option value="">All series</option></select>
     </label>
-    <label class="field"><span>Lane</span><select id="lane"><option value="">All lanes</option></select></label>
+    <label class="field"><span>Sort by</span><select id="sort"><option value="order">Roster order</option><option value="az">A to Z</option><option value="series">Series</option><option value="lane">Lane</option><option value="diff">Difficulty, easiest first</option></select></label>
     <label class="field"><span>Search heroes</span>
       <input id="q" type="search" placeholder="Name or series" autocomplete="off">
     </label>
+    <div class="lanebar" id="lanebar" role="group" aria-label="Filter by lane">
+      <svg class="lanemap" viewBox="0 0 100 100"><rect class="lm-bg" x="2" y="2" width="96" height="96" rx="14"/>
+        <g class="lm" data-lane="Top" role="button" tabindex="0" aria-label="Top lane"><path d="M14 86V14h72"/></g>
+        <g class="lm" data-lane="Bot" role="button" tabindex="0" aria-label="Bot lane"><path d="M14 86h72V14"/></g>
+        <g class="lm" data-lane="Mid" role="button" tabindex="0" aria-label="Mid lane"><path d="M14 86L86 14"/></g>
+        <g class="lm jg" data-lane="Jungle" role="button" tabindex="0" aria-label="Jungle"><circle cx="36" cy="36" r="8"/><circle cx="64" cy="64" r="8"/></g>
+        <g class="lm rm" data-lane="Roam" role="button" tabindex="0" aria-label="Roam"><circle cx="50" cy="50" r="7"/></g></svg>
+      <div class="lanepills" id="lanepills"></div>
+      <select id="lane" hidden><option value="">All lanes</option></select>
+    </div>
   </div>
   <p class="count" id="count" aria-live="polite"></p>
   <ul class="grid" id="grid"></ul>
@@ -47,7 +59,7 @@
   <section id="detail" hidden></section>
 </main>
 
-<footer><div><p>A free fan project. All characters and trademarks belong to their respective owners. No ads, no purchases.</p></div></footer>
+<footer><div><p>A free fan project. All characters and trademarks belong to their respective owners. No ads, no purchases.</p><p class="hint">Shortcuts: <kbd>/</kbd> search, <kbd>1</kbd> to <kbd>5</kbd> skills, <kbd>←</kbd> <kbd>→</kbd> heroes</p></div></footer>
 
 <script src="heroes.js"></script>
 <script src="app.js"></script>

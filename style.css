@@ -227,4 +227,47 @@ blockquote.tw::after{content:"|";margin-left:2px;animation:blink 1s steps(2) inf
 .js-rv .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 @media (max-width:520px){header nav{display:none}}
 .js-rv .rv.in{opacity:1;transform:none}
+/* FX16 skill preview on card hover */
+.cap{transition:transform .25s ease}
+.kitpeek{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;display:flex;gap:5px;padding:6px;border-radius:10px;background:rgba(12,9,6,.62);backdrop-filter:blur(4px);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.kitpeek img{flex:1 1 0;min-width:0;aspect-ratio:4/3;object-fit:cover;border-radius:5px;border:1px solid rgba(255,255,255,.35)}
+@media (hover:hover){.card:hover .kitpeek,.card:focus-visible .kitpeek{opacity:1;transform:none}.card:hover .cap,.card:focus-visible .cap{transform:translateY(-52px)}}
+/* FX17 lane map */
+.lanebar{flex:1 1 100%;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.lanemap{width:96px;height:96px;flex:none}
+.lm-bg{fill:var(--surface);stroke:var(--line)}
+.lm path,.lm circle{fill:none;stroke:var(--muted);stroke-opacity:.55;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;transition:stroke .2s,stroke-opacity .2s,fill .2s}
+.lm.jg circle{stroke-width:0;fill:var(--muted);fill-opacity:.55}
+.lm.rm circle{stroke-width:4;stroke-dasharray:3 3}
+.lm:focus{outline:none}
+.lm:hover path,.lm:hover circle,.lm:focus-visible path,.lm:focus-visible circle,.lm[aria-pressed="true"] path,.lm[aria-pressed="true"] circle{stroke:var(--accent);stroke-opacity:1}
+.lm.jg:hover circle,.lm.jg:focus-visible circle,.lm.jg[aria-pressed="true"] circle{fill:var(--accent);fill-opacity:1}
+.lm.none{opacity:.25;pointer-events:none}
+.lanepills{display:flex;gap:8px;flex-wrap:wrap}
+/* FX18 sort: no entrance replay while cards slide to new spots */
+.grid.flip li{animation:none}
+/* FX19 hero of the day and stats strip */
+.feat{margin-bottom:14px}
+.stats{display:flex;gap:12px;margin:0 0 28px}
+.stat{flex:1 1 0;display:flex;align-items:baseline;justify-content:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.stat b{font:600 28px/1 Oswald,Impact,sans-serif;color:var(--accent)}
+.stat span{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+/* FX20 intro splash */
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);transition:opacity .5s ease;animation:splashOut .5s ease 2.4s forwards}
+#splash.out{opacity:0;pointer-events:none}
+.nosplash #splash{display:none}
+.sp{display:grid;justify-items:center;gap:16px}
+.sp .mark{width:64px;height:64px;font-size:26px;display:grid;place-items:center;animation:spin-in .7s cubic-bezier(.2,.7,.2,1) both}
+.sp b{font:600 clamp(26px,6vw,40px)/1 Oswald,Impact,sans-serif;letter-spacing:.14em;animation:rise .7s ease .25s both}
+.sp i{display:block;height:2px;width:0;background:var(--accent);animation:grow .9s ease .4s forwards}
+@keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes grow{to{width:min(260px,60vw)}}
+@keyframes spin-in{from{opacity:0;transform:scale(.6) rotate(-12deg)}}
+/* FX21 background atmosphere */
+body{background-image:radial-gradient(900px 520px at 10% -6%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(760px 460px at 100% 12%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 72%);background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+/* FX22 shortcut hint */
+footer .hint{margin-top:8px;font-size:13px}
+kbd{font:inherit;font-size:12px;padding:1px 6px;border:1px solid var(--line);border-radius:5px;background:var(--surface)}
+@media (hover:none){footer .hint{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}

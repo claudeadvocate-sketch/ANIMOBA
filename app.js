@@ -28,8 +28,10 @@ $("lane").addEventListener("change",render);
 $("q").addEventListener("input",render);
 
 function render(){
+  const flip=flipNext?captureRects():null;
   const q=$("q").value.trim().toLowerCase(),sv=$("series").value,lv=$("lane").value;
   const list=H.filter(h=>(role==="All"||h.r.includes(role))&&(!favOnly||favs.has(slug(h.n)))&&(sv===""||h.s===+sv)&&(lv===""||h.lane===lv)&&(!q||h.n.toLowerCase().includes(q)||S[h.s].toLowerCase().includes(q)));
+  sortList(list);
   $("count").textContent=`Showing ${list.length} of ${H.length} heroes`;
   $("grid").innerHTML=list.map((h,n)=>{
     const x=hue(h.n);
@@ -37,9 +39,11 @@ function render(){
       <img class="art" src="${h.c||h.p}" alt="" loading="lazy" decoding="async">
       <span class="cap"><span class="name">${esc(h.n)}</span>
       <span class="tags">${`<span class="tag lane">${laneIco(h.lane)}${esc(h.lane)}</span>`}${h.r.map(k=>`<span class="tag" style="--c:var(${R[k][1]})">${ico(k)}${R[k][0]}</span>`).join("")}</span></span>
+      <span class="kitpeek" aria-hidden="true">${h.skills.map(k=>`<img src="${k.i}" alt="" loading="lazy" decoding="async">`).join("")}</span>
     </a><button type="button" class="fav" data-s="${slug(h.n)}" aria-pressed="${favs.has(slug(h.n))}" aria-label="Favorite ${esc(h.n)}">${star()}</button></li>`;
   }).join("")||`<li class="empty">${H.length?"No heroes match these filters. Clear the search or pick All to see the full roster.":"No heroes added yet."}</li>`;
   paintGlows(list);
+  if(flip)playFlip(flip);flipNext=false;
 }
 function detail(h){
   const kit=h.skills.map((k,n)=>`<li class="skill${n?"":" on"}" style="--i:${n}"><span class="ic"><img src="${k.i}" alt=""></span><div><div class="sh"><span class="slot">${k.slot}</span><h3>${esc(k.name)}</h3></div><div class="sm">${k.meta.map(m=>`<span><b>${m[0]}:</b> ${esc(m[1])}</span>`).join("")}</div>${cdBar(k)}<p>${esc(k.d)}</p></div></li>`).join("");
@@ -149,6 +153,63 @@ addEventListener("hashchange",closeArt);
 })();
 /* FX13 random hero */
 $("rand").addEventListener("click",()=>{const here=location.hash.slice(1),pool=H.filter(h=>slug(h.n)!==here);if(pool.length)location.hash=slug(pool[Math.floor(Math.random()*pool.length)].n)});
+/* FX18 sort with sliding cards */
+var flipNext=false;
+function sortList(l){
+  const k=$("sort")?$("sort").value:"order",LO=["Top","Jungle","Mid","Bot","Roam"];
+  const by={az:(a,b)=>a.n.localeCompare(b.n),series:(a,b)=>a.s-b.s||a.n.localeCompare(b.n),lane:(a,b)=>LO.indexOf(a.lane)-LO.indexOf(b.lane)||a.n.localeCompare(b.n),diff:(a,b)=>a.d-b.d||a.n.localeCompare(b.n)}[k];
+  if(by)l.sort(by);return l;
+}
+function captureRects(){const m={};$("grid").querySelectorAll(".card").forEach(c=>{m[c.getAttribute("href")]=c.getBoundingClientRect()});return m}
+function playFlip(prev){
+  if(calm.matches)return;
+  $("grid").querySelectorAll(".card").forEach(c=>{
+    const p=prev[c.getAttribute("href")];if(!p)return;
+    const r=c.getBoundingClientRect(),dx=p.left-r.left,dy=p.top-r.top;
+    if(dx||dy)c.parentElement.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:450,easing:"cubic-bezier(.2,.7,.2,1)"});
+  });
+}
+$("sort").addEventListener("change",()=>{flipNext=true;$("grid").classList.add("flip");render();setTimeout(()=>$("grid").classList.remove("flip"),500)});
+/* FX17 lane map */
+(function(){
+  const LO=["Top","Jungle","Mid","Bot","Roam"],have=LO.filter(l=>H.some(h=>h.lane===l)),bar=$("lanebar"),pills=$("lanepills");
+  pills.innerHTML=["All",...have].map(l=>`<button type="button" class="chip" data-l="${l==="All"?"":l}" aria-pressed="${l==="All"}">${l==="All"?"All lanes":l}</button>`).join("");
+  bar.querySelectorAll(".lm").forEach(g=>{if(!have.includes(g.dataset.lane))g.classList.add("none");g.setAttribute("aria-pressed","false")});
+  const sync=()=>{const v=$("lane").value;pills.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.l===v));bar.querySelectorAll(".lm").forEach(g=>g.setAttribute("aria-pressed",g.dataset.lane===v))};
+  const set=l=>{$("lane").value=$("lane").value===l?"":l;sync();render()};
+  pills.addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){$("lane").value=c.dataset.l;sync();render()}});
+  bar.addEventListener("click",e=>{const g=e.target.closest(".lm");if(g&&!g.classList.contains("none"))set(g.dataset.lane)});
+  bar.addEventListener("keydown",e=>{const g=e.target.closest(".lm");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(!g.classList.contains("none"))set(g.dataset.lane)}});
+  sync();
+})();
+/* FX19 hero of the day and stats strip */
+function dayHero(){const d=new Date();return H.length?Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%H.length:0}
+(function(){
+  const f=$("feat"),nums=[[H.length,"Heroes"],[new Set(H.map(h=>h.s)).size,"Series"],[new Set(H.map(h=>h.lane)).size,"Lanes"]];
+  f.insertAdjacentHTML("afterend",`<div class="stats" id="stats">${nums.map(([n,l])=>`<div class="stat"><b data-n="${n}">${n}</b><span>${l}</span></div>`).join("")}</div>`);
+  const el=$("stats");if(calm.matches||!("IntersectionObserver" in window))return;
+  el.querySelectorAll("b").forEach(b=>b.textContent="0");
+  const io=new IntersectionObserver(es=>{
+    if(!es[0].isIntersecting)return;io.disconnect();const t0=performance.now();
+    const tick=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.querySelectorAll("b").forEach(b=>b.textContent=Math.round(+b.dataset.n*e));if(k<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  },{threshold:.4});
+  io.observe(el);
+})();
+/* FX20 intro splash */
+(function(){
+  const sp=$("splash");if(!sp)return;
+  if(document.documentElement.classList.contains("nosplash")){sp.remove();return}
+  try{sessionStorage.setItem("animoba-splash","1")}catch(e){}
+  const done=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),520)};
+  setTimeout(done,1500);sp.addEventListener("click",done);addEventListener("keydown",done,{once:true});
+})();
+/* FX22 keyboard shortcuts */
+addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)||$("lb"))return;
+  if(e.key==="/"&&!$("roster").hidden){e.preventDefault();$("q").focus();$("q").select()}
+  else if(/^[1-5]$/.test(e.key)&&!$("detail").hidden){const b=$("detail").querySelectorAll(".pick")[+e.key-1];if(b){e.preventDefault();b.click()}}
+});
 /* FX4 helpers, copy link, keys, swipe */
 function pn(h){
   const i=H.indexOf(h),p=H[(i+H.length-1)%H.length],n=H[(i+1)%H.length];
@@ -180,8 +241,8 @@ $("detail").addEventListener("click",e=>{
 });
 /* FX6 featured banner */
 (function(){
-  const f=$("feat");let cur=0,timer=null;
-  f.innerHTML=H.map((h,i)=>`<a class="slide${i?"":" on"}" href="#${slug(h.n)}" tabindex="${i?-1:0}"><img class="bg" src="${h.p}" alt="" aria-hidden="true"><img class="pt" src="${h.p}" alt=""><span class="fx"><small>Featured hero</small><b>${esc(h.n)}</b><em>${esc(S[h.s])}</em><q>${esc(h.q)}</q><span class="go">View hero \u2192</span></span></a>`).join("")+`<div class="dots">${H.map((h,i)=>`<button type="button" class="dot${i?"":" on"}" data-i="${i}" aria-label="Show ${esc(h.n)}"></button>`).join("")}</div>`;
+  const f=$("feat");const today=dayHero();let cur=today,timer=null;
+  f.innerHTML=H.map((h,i)=>`<a class="slide${i===today?" on":""}" href="#${slug(h.n)}" tabindex="${i===today?0:-1}"><img class="bg" src="${h.p}" alt="" aria-hidden="true"><img class="pt" src="${h.p}" alt=""><span class="fx"><small>${i===today?"Hero of the day":"Featured hero"}</small><b>${esc(h.n)}</b><em>${esc(S[h.s])}</em><q>${esc(h.q)}</q><span class="go">View hero \u2192</span></span></a>`).join("")+`<div class="dots">${H.map((h,i)=>`<button type="button" class="dot${i===today?" on":""}" data-i="${i}" aria-label="Show ${esc(h.n)}"></button>`).join("")}</div>`;
   const show=i=>{cur=(i+H.length)%H.length;f.querySelectorAll(".slide").forEach((s,n)=>{s.classList.toggle("on",n===cur);s.tabIndex=n===cur?0:-1});f.querySelectorAll(".dot").forEach((d,n)=>d.classList.toggle("on",n===cur))};
   const stop=()=>{clearInterval(timer);timer=null},start=()=>{if(calm.matches||timer)return;timer=setInterval(()=>{if(!$("roster").hidden)show(cur+1)},6000)};
   f.addEventListener("click",e=>{const d=e.target.closest(".dot");if(d)show(+d.dataset.i)});
