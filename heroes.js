@@ -1,7 +1,7 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
-const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer"];
+const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
-const H=[{n:"Satoru Gojo",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:"Mid",d:4,
+const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:"Mid",d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
 q:"Relax. I've already won. You're just catching up.",p:"images/satoru-gojo/portrait.webp",
 skills:[
@@ -80,4 +80,15 @@ skills:[
 {slot:"Ability 2",name:"Water Wheel",i:"images/tanjiro-kamado/skill-3.webp",meta:[["Type","Area"],["Cooldown","9s"],["Damage type","Physical"]],d:"Spins in a wide vertical arc around him, dealing 90 (+80% bonus AD) physical damage and slowing enemies 30% for 1.5s. Heals him for 5% of his missing HP per champion hit (max 15%)."},
 {slot:"Ability 3",name:"Total Concentration Breathing",i:"images/tanjiro-kamado/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","15s"],["Damage type","None"]],d:"For 4s, he steadies his breathing: +20% attack speed, +25% tenacity, and heals 100 (+50% bonus AD) over the duration."},
 {slot:"Ultimate",name:"Hinokami Kagura: Sun Halo Dragon Dance",i:"images/tanjiro-kamado/skill-5.webp",meta:[["Type","Transformation"],["Cooldown","100s"],["Damage type","Physical"]],d:"For 6s, his blade ignites. His abilities deal 40 (+30% bonus AD) bonus magic damage, he heals for 12% of damage dealt, and every 2s a Sun Halo bursts around him for 80 (+50% bonus AD) physical damage."}
-]}];
+]},
+{n:"All Might",x:"images/all-might/art.webp",c:"images/all-might/card.webp",s:8,r:["F"],title:"The Symbol of Peace",spec:"Burst, Knockback",lane:"Top",d:2,
+ov:"The world's greatest hero holds the lane like a wall that hits back. He grows stronger with every blow he takes and ends fights with a single earth-shaking barrage. Just remember that even the Symbol of Peace gets winded.",
+q:"Stand behind me. This lane is already safe.",p:"images/all-might/portrait.webp",
+skills:[
+{slot:"Passive",name:"Plus Ultra",i:"images/all-might/skill-1.webp",meta:[["Trigger","Taking damage from an enemy champion (once per 0.5s)"],["Cooldown","None (stacks last 5s)"]],d:"Each hit taken grants a stack (max 5): +3% damage reduction and +4% bonus AD per stack. At 5 stacks, his next ability is empowered and deals 30% bonus damage."},
+{slot:"Ability 1",name:"Texas Smash",i:"images/all-might/skill-2.webp",meta:[["Type","Skillshot"],["Cooldown","9s"],["Damage type","Physical"]],d:"Punches the air into a shockwave (range 650) that deals 90 (+80% bonus AD) physical damage to all enemies hit and knocks them back 250 units."},
+{slot:"Ability 2",name:"Carolina Smash",i:"images/all-might/skill-3.webp",meta:[["Type","Dash"],["Cooldown","11s"],["Damage type","Physical"]],d:"Dashes 450 units with a flying kick, hitting the first champion in his path for 80 (+70% bonus AD) physical damage and slowing them 25% for 1.5s."},
+{slot:"Ability 3",name:"Muscle Form",i:"images/all-might/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","16s"],["Damage type","None"]],d:"For 4s, he inflates to full muscle form: +35 armor and magic resist, +30% tenacity, and his basic attacks deal 20% bonus damage."},
+{slot:"Ultimate",name:"United States of Smash",i:"images/all-might/skill-5.webp",meta:[["Type","Area"],["Cooldown","110s"],["Damage type","Physical"]],d:"Winds up for 0.75s, then unleashes a barrage of punches in a wide cone (range 750). Enemies hit take 300 (+150% bonus AD) physical damage and are knocked back 400 units. Afterward he is winded, losing 20% movement speed for 2s."}
+]}
+];
