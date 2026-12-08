@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heroes | THE ANIMOBA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("animoba-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#main"><span class="mark">TA</span>THE ANIMOBA</a>
+    <nav aria-label="Primary">
+      <a href="#main" aria-current="page">Heroes</a>
+    </nav>
+    <div class="acts">
+      <button type="button" class="hb" id="rand" aria-label="Open a random hero"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span class="lbl">Random hero</span></button>
+      <button type="button" class="hb" id="theme" aria-label="Switch theme"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div id="roster">
+  <section class="feat" id="feat" aria-label="Featured hero"></section>
+  <h1>Heroes</h1>
+  <p class="lede">Every hero is free. Tap one to see their kit, forms and stats at any level.</p>
+
+  <div class="tools">
+    <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+    <label class="field"><span>Series</span>
+      <select id="series"><option value="">All series</option></select>
+    </label>
+    <label class="field"><span>Lane</span><select id="lane"><option value="">All lanes</option></select></label>
+    <label class="field"><span>Search heroes</span>
+      <input id="q" type="search" placeholder="Name or series" autocomplete="off">
+    </label>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="grid" id="grid"></ul>
+  </div>
+  <section id="detail" hidden></section>
+</main>
+
+<footer><div><p>A free fan project. All characters and trademarks belong to their respective owners. No ads, no purchases.</p></div></footer>
+
+<script src="heroes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
