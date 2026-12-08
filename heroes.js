@@ -1,5 +1,5 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
-const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia"];
+const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
 const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:"Mid",d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
@@ -90,5 +90,15 @@ skills:[
 {slot:"Ability 2",name:"Carolina Smash",i:"images/all-might/skill-3.webp",meta:[["Type","Dash"],["Cooldown","11s"],["Damage type","Physical"]],d:"Dashes 450 units with a flying kick, hitting the first champion in his path for 80 (+70% bonus AD) physical damage and slowing them 25% for 1.5s."},
 {slot:"Ability 3",name:"Muscle Form",i:"images/all-might/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","16s"],["Damage type","None"]],d:"For 4s, he inflates to full muscle form: +35 armor and magic resist, +30% tenacity, and his basic attacks deal 20% bonus damage."},
 {slot:"Ultimate",name:"United States of Smash",i:"images/all-might/skill-5.webp",meta:[["Type","Area"],["Cooldown","110s"],["Damage type","Physical"]],d:"Winds up for 0.75s, then unleashes a barrage of punches in a wide cone (range 750). Enemies hit take 300 (+150% bonus AD) physical damage and are knocked back 400 units. Afterward he is winded, losing 20% movement speed for 2s."}
+]},
+{n:"Killua Zoldyck",x:"images/killua-zoldyck/art.webp",c:"images/killua-zoldyck/card.webp",s:9,r:["A"],title:"The Lightning Assassin",spec:"Speed, Stun",lane:"Jungle",d:4,
+ov:"A prodigy raised as a killer who has chosen a different path. He strikes with lightning in an instant and is gone before the shock fades. Chaining Static stacks into back-to-back stuns is what makes him lethal in skilled hands.",
+q:"Blink and you'll miss me. Actually, you probably already did.",p:"images/killua-zoldyck/portrait.webp",
+skills:[
+{slot:"Passive",name:"Static Charge",i:"images/killua-zoldyck/skill-1.webp",meta:[["Trigger","Hitting an enemy champion with an ability or attack"],["Cooldown","None (stacks last 4s)"]],d:"Each hit applies a Static stack to the target (max 3). At 3 stacks, the target is shocked for 60 (+30% bonus AD) magic damage and stunned for 0.5s, consuming all stacks."},
+{slot:"Ability 1",name:"Thunderbolt",i:"images/killua-zoldyck/skill-2.webp",meta:[["Type","Skillshot"],["Cooldown","8s"],["Damage type","Magic"]],d:"Hurls a lightning bolt (range 650) that deals 80 (+60% bonus AD) magic damage to the first enemy hit and applies 2 Static stacks."},
+{slot:"Ability 2",name:"Godspeed",i:"images/killua-zoldyck/skill-3.webp",meta:[["Type","Dash"],["Cooldown","11s"],["Damage type","Magic"]],d:"Becomes lightning and dashes 500 units through enemies, dealing 70 (+50% bonus AD) magic damage. Hitting a champion refunds 3s of this cooldown."},
+{slot:"Ability 3",name:"Silent Step",i:"images/killua-zoldyck/skill-4.webp",meta:[["Type","Stealth"],["Cooldown","16s"],["Damage type","Physical"]],d:"Camouflages for 2s with +20% movement speed. His first basic attack from stealth ends it and deals 40 (+40% bonus AD) bonus physical damage."},
+{slot:"Ultimate",name:"Godspeed: Full Output",i:"images/killua-zoldyck/skill-5.webp",meta:[["Type","Transformation"],["Cooldown","100s"],["Damage type","Magic"]],d:"For 5s, he lights up with lightning: +35% movement speed, +30% attack speed, and ignores unit collision. His basic attacks chain to up to 2 nearby enemies for 50% damage, applying Static to each."}
 ]}
 ];
