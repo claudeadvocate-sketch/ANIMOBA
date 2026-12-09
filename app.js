@@ -46,14 +46,14 @@ function render(){
   if(flip)playFlip(flip);flipNext=false;
 }
 function detail(h){
-  const kit=h.skills.map((k,n)=>`<li class="skill${n?"":" on"}" style="--i:${n}"><span class="ic"><img src="${k.i}" alt=""></span><div><div class="sh"><span class="slot">${k.slot}</span><h3>${esc(k.name)}</h3></div><div class="sm">${k.meta.map(m=>`<span><b>${m[0]}:</b> ${esc(m[1])}</span>`).join("")}</div>${cdBar(k)}<p>${esc(k.d)}</p></div></li>`).join("");
+  const kit=h.skills.map((k,n)=>`<li class="skill${n?"":" on"}" style="--i:${n}"><span class="ic"><img src="${k.i}" alt=""></span><div><div class="sh"><span class="slot">${k.slot}</span><h3>${esc(k.name)}</h3></div><div class="sm">${k.meta.map(m=>`<span><b>${m[0]}:</b> ${esc(m[1])}</span>`).join("")}</div>${cdBar(k)}<p>${esc(k.d)}</p>${rkT(k)}</div></li>`).join("");
   const tags=h.r.map(k=>`<span class="tag" style="--c:var(${R[k][1]})">${ico(k)}${R[k][0]}</span>`).join("");
   return `${pn(h)}
   <div class="hd"><img class="por tall" src="${h.c||h.p}" alt="${esc(h.n)} portrait" tabindex="0" role="button" aria-label="View ${esc(h.n)} art full screen">
   <div><h1>${esc(h.n)}</h1><p class="ttl">${esc(h.title)}</p><div class="tags">${tags}</div>
-  <dl class="facts"><div><dt>Series</dt><dd>${esc(S[h.s])}</dd></div><div><dt>Specialties</dt><dd>${esc(h.spec)}</dd></div><div><dt>Lane</dt><dd class="ln">${laneIco(h.lane)}${esc(h.lane)}</dd></div><div><dt>Difficulty</dt><dd class="dif" aria-label="${h.d} out of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=h.d?"on":""}" style="--j:${i}"></i>`).join("")}</dd></div></dl>
+  <dl class="facts"><div><dt>Series</dt><dd>${esc(S[h.s])}</dd></div><div><dt>Specialties</dt><dd>${esc(h.spec)}</dd></div><div><dt>Lane</dt><dd class="ln">${laneIco(h.lane)}${esc(h.lane)}</dd></div><div><dt>Difficulty</dt><dd class="dif" aria-label="${h.d} out of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=h.d?"on":""}" style="--j:${i}"></i>`).join("")}</dd></div>${xf(h)}</dl>
   <p class="ov">${esc(h.ov)}</p><blockquote>“${esc(h.q)}”</blockquote></div></div>
-  <h2 class="rv">Kit</h2><div class="sel rv" role="tablist" aria-label="Skills">${h.skills.map((k,n)=>`<button type="button" role="tab" class="pick${n?"":" on"}" data-n="${n}" aria-selected="${!n}" aria-label="${esc(k.slot)}: ${esc(k.name)}"><span class="ic"><img src="${k.i}" alt=""></span><b>${esc(k.slot)}</b></button>`).join("")}</div><ol class="kit pickmode">${kit}</ol>${related(h)}`;
+  <h2 class="rv">Kit</h2><div class="sel rv" role="tablist" aria-label="Skills">${h.skills.map((k,n)=>`<button type="button" role="tab" class="pick${n?"":" on"}" data-n="${n}" aria-selected="${!n}" aria-label="${esc(k.slot)}: ${esc(k.name)}"><span class="ic"><img src="${k.i}" alt=""></span><b>${esc(k.slot)}</b></button>`).join("")}</div><ol class="kit pickmode">${kit}</ol>${sth(h)}${itm(h)}${related(h)}`;
 }
 function glow(src,el){
   const im=new Image();
@@ -67,7 +67,7 @@ function glow(src,el){
   im.src=src;
 }
 function cdBar(k){
-  const m=k.meta.find(x=>x[0]==="Cooldown"),n=m&&/^(\d+)s/.exec(m[1]);
+  const m=k.meta.find(x=>x[0]==="Cooldown"),n=m&&/^(\d+(?:\.\d+)?)/.exec(m[1]);
   return n?`<div class="cd" style="--w:${Math.min(100,+n[1]/120*100)}%" aria-hidden="true"><i></i></div>`:"";
 }
 function paintGlows(list){
@@ -210,6 +210,35 @@ addEventListener("keydown",e=>{
   if(e.key==="/"&&!$("roster").hidden){e.preventDefault();$("q").focus();$("q").select()}
   else if(/^[1-5]$/.test(e.key)&&!$("detail").hidden){const b=$("detail").querySelectorAll(".pick")[+e.key-1];if(b){e.preventDefault();b.click()}}
 });
+/* reference-style hero data: stats, skill ranks, signature item */
+const LVL=[1,3,5,7,9],ULV=[6,11,16,21],MF=[1,1.5,2.08,2.73,3.47],UMF=[1,1.35,1.7,2.05],DF=[1,1.6,2.1,2.7,3.3],UDF=[1,1.25,1.5,1.75],CF=[1,.9625,.925,.8875,.85],UCF=[1,.933,.867,.8];
+const cv=t=>t;
+const lad=(n,f)=>f.map(x=>Math.round(n*x/5)*5).join("/");
+const ld=(t,f)=>t.replace(/(\d+) \(\+(\d+% [^)]+)\)/g,(_,n,r)=>lad(n,f)+" (+"+r+")").replace(/(\d+) (\+\d+% AP)/g,(_,n,r)=>lad(n,f)+" "+r);
+Object.entries(UP).forEach(([nm,u])=>{
+ const h=H.find(x=>x.n===nm);if(!h)return;
+ const s=u.s;
+ Object.assign(h,{dm:u.dm,to:u.to,pri:u.pri,rng:u.rng,it:u.it,
+  stt:[["Health",s[0],s[1],0],[u.res,s[2],s[3],0],["Attack damage",s[4],s[5],0],["Attacks per second",s[6],s[7],2],["Armor",s[8],s[9],0],["Magic resistance",s[10],s[11],1,"%"],["Move speed",s[12],s[13],0],["Attack range",s[14],0,0," units"]]});
+ h.skills.forEach((k,i)=>{
+  k.meta=k.meta.map(m=>[m[0],cv(m[1])]);
+  if(!i){k.d=cv(k.d);return}
+  const ult=i===4,[cd,c,r,a]=u.k[i-1],L=ult?ULV:LVL,cds=(ult?UCF:CF).map(f=>Math.round(cd*f*2)/2),cs=(ult?UMF:MF).map(f=>u.fl?c:Math.round(c*f)),
+   ty=k.meta.find(x=>x[0]==="Type"),dt=k.meta.find(x=>x[0]==="Damage type"),rg=v=>L.map(()=>v+" units");
+  const rows=[["Cooldown",cds.map(v=>v+" s")],[u.res,cs.map(String)]];
+  if(r)rows.push(["Range",rg(r)]);if(a)rows.push(["Area",rg(a)]);
+  k.rk={lv:L,rows};
+  k.meta=[ty,["Cooldown",cds[0]+"–"+cds[cds.length-1]+" s"],[u.res,u.fl?String(c):cs[0]+"–"+cs[cs.length-1]]].concat(r?[["Range",r+" units"]]:[],a?[["Area",a+" units"]]:[],[dt],ult?[["Unlocks","LV 6"]]:[]);
+  k.slot="QWER"[i-1];k.d=ld(cv(k.d),ult?UDF:DF);
+ });
+});
+function dots(l,n){return `<dd class="dif" aria-label="${l} ${n} out of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}" style="--j:${i}"></i>`).join("")}</dd>`}
+function xf(h){return h.dm?`<div><dt>Damage</dt>${dots("Damage",h.dm)}</div><div><dt>Toughness</dt>${dots("Toughness",h.to)}</div><div><dt>Primary</dt><dd>${h.pri}</dd></div><div><dt>Range</dt><dd>${h.rng}</dd></div>`:""}
+function rkT(k){return k.rk?`<div class="tw2"><table class="rk"><thead><tr><th></th>${k.rk.lv.map((l,i)=>`<th>Rank ${i+1}<small>LV ${l}</small></th>`).join("")}</tr></thead><tbody>${k.rk.rows.map(r=>`<tr><th>${esc(r[0])}</th>${r[1].map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
+const fv=(v,d,s)=>(+v).toFixed(d)+(s||"");
+function sth(h){return h.stt?`<h2 class="rv">Stats</h2><div class="lvl rv"><label for="lvr">Level <b id="lv">1</b></label><input type="range" id="lvr" min="1" max="25" value="1"></div><div class="tw2 rv"><table class="st"><thead><tr><th>Stat</th><th>At level</th><th>Level 1</th><th>Level 25</th><th>Per level</th></tr></thead><tbody>${h.stt.map(([l,a,g,d,s])=>`<tr><th>${esc(l)}</th><td class="at" data-a="${a}" data-g="${g}" data-d="${d}" data-s="${s||""}">${fv(a,d,s)}</td><td>${fv(a,d,s)}</td><td>${fv(a+24*g,d,s)}</td><td>${g?"+"+(+g.toFixed(3))+(s||""):"—"}</td></tr>`).join("")}</tbody></table></div>`:""}
+function itm(h){return h.it?`<h2 class="rv">Signature item</h2><div class="itm rv"><span class="tile" aria-hidden="true">${esc(h.it[0][0])}</span><div><h3>${esc(h.it[0])}</h3><small>${esc(h.it[1])}</small><p>${esc(h.it[2])}</p><div class="pr">${h.it[3].toLocaleString("en-US")} gold</div></div></div>`:""}
+$("detail").addEventListener("input",e=>{if(e.target.id!=="lvr")return;const L=+e.target.value;$("lv").textContent=L;$("detail").querySelectorAll(".at").forEach(c=>{c.textContent=(+c.dataset.a+(L-1)*c.dataset.g).toFixed(+c.dataset.d)+c.dataset.s})});
 /* FX4 helpers, copy link, keys, swipe */
 function pn(h){
   const i=H.indexOf(h),p=H[(i+H.length-1)%H.length],n=H[(i+1)%H.length];
@@ -229,7 +258,7 @@ addEventListener("keydown",e=>{
   if(e.key==="ArrowLeft")step(-1);else if(e.key==="ArrowRight")step(1);
 });
 let tx=0,ty=0,sw=false;
-$("detail").addEventListener("touchstart",e=>{sw=!e.target.closest(".sel");tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("detail").addEventListener("touchstart",e=>{sw=!e.target.closest(".sel,.lvl,.tw2");tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $("detail").addEventListener("touchend",e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-tx;if(Math.abs(dx)>80&&Math.abs(t.clientY-ty)<50)step(dx>0?-1:1)},{passive:true});
 /* FX1 skill selector, FX4 copy button */
 $("detail").addEventListener("click",e=>{

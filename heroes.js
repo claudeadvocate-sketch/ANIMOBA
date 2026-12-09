@@ -102,3 +102,47 @@ skills:[
 {slot:"Ultimate",name:"Godspeed: Full Output",i:"images/killua-zoldyck/skill-5.webp",meta:[["Type","Transformation"],["Cooldown","100s"],["Damage type","Magic"]],d:"For 5s, he lights up with lightning: +35% movement speed, +30% attack speed, and ignores unit collision. His basic attacks chain to up to 2 nearby enemies for 50% damage, applying Static to each."}
 ]}
 ];
+
+// Extra hero data (stats, skill ranks, signature item). Add one entry per hero, keyed by hero name.
+const UP={
+"Satoru Gojo":{dm:4,to:2,pri:"Magic",rng:"Ranged",res:"Mana",fl:0,
+ s:[1150,100,650,90,52,6,.65,.02,6,.7,3,.3,305,1.4,550],
+ k:[[8,80,800,300],[10,70,0,0],[13,50,450,0],[110,200,0,700]],
+ it:["Blindfold of the Six Eyes","Accessory","Gojo only. Infinity’s cooldown is 3 s shorter, and Flicker’s reveal lasts 1 s longer.",14000]},
+"Levi Ackerman":{dm:5,to:2,pri:"Physical",rng:"Melee",res:"Gas",fl:1,
+ s:[1300,112,250,0,68,9.6,.95,.036,8,.9,1.6,.24,325,1.8,250],
+ k:[[9,30,650,0],[7,25,0,0],[16,40,0,0],[90,80,700,0]],
+ it:["Ultrahard Steel Blades","Blade","Levi only. Momentum stacks last 2 s longer, and the three-stack basic attack also refunds 1 s of Grapple Anchor’s cooldown.",13500]},
+"Roronoa Zoro":{dm:4,to:4,pri:"Physical",rng:"Melee",res:"Stamina",fl:1,
+ s:[1500,135,300,5,66,10.5,.85,.03,10,1,1.8,.27,310,1.5,250],
+ k:[[8,40,400,0],[11,50,700,0],[15,30,0,0],[100,100,0,0]],
+ it:["Wado Ichimonji","Meito Blade","Zoro only. Santoryu Stance lasts 2 s longer, and Unfazed triggers below 40% max HP instead of 30%.",15000]},
+"Riza Hawkeye":{dm:5,to:1,pri:"Physical",rng:"Ranged",res:"Focus",fl:1,
+ s:[1150,98,100,0,60,8.8,.8,.04,6,.7,1.5,.22,305,1.4,650],
+ k:[[7,15,0,0],[11,20,350,0],[14,25,0,0],[100,60,3000,0]],
+ it:["Hawk’s Eye Rifle","Firearm","Riza only. Eagle-Eye Verdict’s channel is 0.5 s shorter, and Steady Aim also grants +10% armor penetration.",14500]},
+"Orihime Inoue":{dm:2,to:2,pri:"Magic",rng:"Ranged",res:"Mana",fl:0,
+ s:[1200,104,700,95,48,5,.65,.02,7,.8,2.4,.3,305,1.4,550],
+ k:[[8,60,750,0],[12,70,0,0],[14,80,0,0],[120,220,0,650]],
+ it:["Six Flowers Hairpins","Accessory","Orihime only. Hairpin Fairies’ per-ally cooldown is 5 s shorter, and Santen Kesshun lasts 0.5 s longer.",12500]},
+"Erza Scarlet":{dm:3,to:5,pri:"Hybrid",rng:"Melee",res:"Mana",fl:0,
+ s:[1600,145,400,50,62,8.5,.75,.025,14,1.4,2.8,.4,310,1.2,250],
+ k:[[8,60,600,0],[11,70,450,0],[6,40,0,0],[100,200,700,350]],
+ it:["Heart Kreuz Armor","Armor","Erza only. Titania’s Poise shields are 50% stronger, and Requip: Armor Swap has a 1 s shorter cooldown.",14500]},
+"Gaara":{dm:2,to:4,pri:"Magic",rng:"Ranged",res:"Sand",fl:1,
+ s:[1550,140,300,0,55,6.5,.7,.02,12,1.3,2.6,.36,305,1.2,450],
+ k:[[8,30,700,0],[12,40,0,0],[14,50,650,300],[110,100,700,400]],
+ it:["Sand Gourd","Accessory","Gaara only. Sand Armor stacks last 3 s longer, and the shield at 4 stacks is 40% larger.",13000]},
+"Tanjiro Kamado":{dm:3,to:3,pri:"Physical",rng:"Melee",res:"Breath",fl:1,
+ s:[1450,128,200,0,64,9.8,.88,.03,9,1,1.8,.26,315,1.6,250],
+ k:[[8,25,400,0],[9,30,0,0],[15,40,0,0],[100,80,0,0]],
+ it:["Nichirin Blade","Blade","Tanjiro only. Hinokami Kagura lasts 1.5 s longer, and the Sun Halo bursts every 1.5 s instead of every 2 s.",14000]},
+"All Might":{dm:4,to:4,pri:"Physical",rng:"Melee",res:"Power",fl:1,
+ s:[1550,138,250,0,66,10.2,.78,.028,11,1.1,1.9,.27,310,1.5,250],
+ k:[[9,35,650,0],[11,30,450,0],[16,45,0,0],[110,100,750,0]],
+ it:["Golden Age Costume","Costume","All Might only. Plus Ultra stacks last 2 s longer, and the winded slow after United States of Smash is halved.",15000]},
+"Killua Zoldyck":{dm:4,to:2,pri:"Hybrid",rng:"Melee",res:"Aura",fl:1,
+ s:[1250,108,250,0,66,9.2,1,.038,7,.8,1.5,.22,330,1.8,250],
+ k:[[8,25,650,0],[11,35,500,0],[16,30,0,0],[100,70,0,0]],
+ it:["Killua’s Yo-Yos","Weapon","Killua only. Godspeed refunds 4 s instead of 3 s on a champion hit, and Static stacks last 2 s longer.",13000]}
+};

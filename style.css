@@ -270,4 +270,22 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 footer .hint{margin-top:8px;font-size:13px}
 kbd{font:inherit;font-size:12px;padding:1px 6px;border:1px solid var(--line);border-radius:5px;background:var(--surface)}
 @media (hover:none){footer .hint{display:none}}
+/* hero stats, rank tables, signature item */
+.tw2{overflow-x:auto;margin-top:12px;-webkit-overflow-scrolling:touch}
+.skill>div{min-width:0}
+table.rk,table.st{border-collapse:collapse;width:100%;font-size:14px}
+.rk th,.rk td,.st th,.st td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.rk thead th,.st thead th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.rk thead small{display:block;font-weight:500;text-transform:none;letter-spacing:0}
+.rk tbody th,.st tbody th{font-weight:500;color:var(--muted)}
+.rk td,.st td{font-variant-numeric:tabular-nums}
+.lvl{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px;margin:0 0 4px}
+.lvl b{color:var(--text);display:inline-block;min-width:2ch}
+.lvl input{flex:1;max-width:340px;accent-color:var(--accent);margin:0}
+.itm{display:flex;gap:16px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.itm .tile{flex:none;width:64px;height:64px;border-radius:10px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:26px;font-weight:700}
+.itm h3{margin:0;font-size:20px;line-height:1.2}
+.itm small{color:var(--muted)}
+.itm p{margin:6px 0 0;max-width:60ch}
+.itm .pr{margin-top:8px;color:var(--accent);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
