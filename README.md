@@ -32,8 +32,8 @@ Double-click `index.html`. Everything works except the colored glow on the cards
 ```
 {n:"Hero Name", x:"images/hero-name/art.webp", c:"images/hero-name/card.webp",
  s:0,                    // series: position in the S list at the top of heroes.js (0 is the first)
- r:["F"],                // class letters: F Fighter, A Assassin, M Mage, T Tank, S Support, K Marksman
- title:"Short title", spec:"Specialty, Specialty", lane:"Top",   // Top, Jungle, Mid, Bot or Roam
+ r:["F"],                // class letters, one or two: F Fighter, A Assassin, M Mage, T Tank, S Support, K Marksman (first is the main class)
+ title:"Short title", spec:"Specialty, Specialty", lane:["Top"],   // one or two lanes from Top, Jungle, Mid, Bot, Roam (first is the main lane)
  d:3,                    // difficulty 1 to 5
  ov:"Overview paragraph.", q:"Quote.",
  p:"images/hero-name/portrait.webp",

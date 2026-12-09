@@ -288,4 +288,10 @@ table.rk,table.st{border-collapse:collapse;width:100%;font-size:14px}
 .itm small{color:var(--muted)}
 .itm p{margin:6px 0 0;max-width:60ch}
 .itm .pr{margin-top:8px;color:var(--accent);font-weight:600}
+/* hover skill strip: solid panel */
+.kitpeek{left:0;right:0;bottom:0;gap:6px;padding:10px 10px 12px;border-radius:0;background:linear-gradient(180deg,rgba(12,9,6,.94),rgba(12,9,6,.99));border-top:1px solid color-mix(in srgb,var(--glow,var(--accent)) 60%,transparent);backdrop-filter:none}
+.kitpeek img{aspect-ratio:auto;height:26px;border-color:rgba(255,255,255,.3)}
+@media (hover:hover){.card:hover .cap,.card:focus-visible .cap{transform:translateY(-49px)}}
+.facts dd.ln{gap:6px 16px;flex-wrap:wrap}
+.lnx{display:inline-flex;align-items:center;gap:8px}
 @media (prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}

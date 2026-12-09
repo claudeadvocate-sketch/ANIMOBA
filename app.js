@@ -23,14 +23,14 @@ chips.addEventListener("click",e=>{
 S.map((s,i)=>[s,i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([s,i])=>{const o=document.createElement("option");o.value=i;o.textContent=s;$("series").appendChild(o)});
 $("series").addEventListener("change",render);
 /* FX5 lane filter */
-["Top","Jungle","Mid","Bot","Roam"].filter(l=>H.some(h=>h.lane===l)).forEach(l=>{const o=document.createElement("option");o.value=l;o.textContent=l;$("lane").appendChild(o)});
+["Top","Jungle","Mid","Bot","Roam"].filter(l=>H.some(h=>lanes(h).includes(l))).forEach(l=>{const o=document.createElement("option");o.value=l;o.textContent=l;$("lane").appendChild(o)});
 $("lane").addEventListener("change",render);
 $("q").addEventListener("input",render);
 
 function render(){
   const flip=flipNext?captureRects():null;
   const q=$("q").value.trim().toLowerCase(),sv=$("series").value,lv=$("lane").value;
-  const list=H.filter(h=>(role==="All"||h.r.includes(role))&&(!favOnly||favs.has(slug(h.n)))&&(sv===""||h.s===+sv)&&(lv===""||h.lane===lv)&&(!q||h.n.toLowerCase().includes(q)||S[h.s].toLowerCase().includes(q)));
+  const list=H.filter(h=>(role==="All"||h.r.includes(role))&&(!favOnly||favs.has(slug(h.n)))&&(sv===""||h.s===+sv)&&(lv===""||lanes(h).includes(lv))&&(!q||h.n.toLowerCase().includes(q)||S[h.s].toLowerCase().includes(q)));
   sortList(list);
   $("count").textContent=`Showing ${list.length} of ${H.length} heroes`;
   $("grid").innerHTML=list.map((h,n)=>{
@@ -38,7 +38,7 @@ function render(){
     return `<li style="--i:${Math.min(n,10)}"><a class="card" href="#${slug(h.n)}" style="--rc:var(${R[h.r[0]][1]})">
       <img class="art" src="${h.c||h.p}" alt="" loading="lazy" decoding="async">
       <span class="cap"><span class="name">${esc(h.n)}</span>
-      <span class="tags">${`<span class="tag lane">${laneIco(h.lane)}${esc(h.lane)}</span>`}${h.r.map(k=>`<span class="tag" style="--c:var(${R[k][1]})">${ico(k)}${R[k][0]}</span>`).join("")}</span></span>
+      <span class="tags">${laneTag(h)}${h.r.map(k=>`<span class="tag" style="--c:var(${R[k][1]})">${ico(k)}${R[k][0]}</span>`).join("")}</span></span>
       <span class="kitpeek" aria-hidden="true">${h.skills.map(k=>`<img src="${k.i}" alt="" loading="lazy" decoding="async">`).join("")}</span>
     </a><button type="button" class="fav" data-s="${slug(h.n)}" aria-pressed="${favs.has(slug(h.n))}" aria-label="Favorite ${esc(h.n)}">${star()}</button></li>`;
   }).join("")||`<li class="empty">${H.length?"No heroes match these filters. Clear the search or pick All to see the full roster.":"No heroes added yet."}</li>`;
@@ -51,7 +51,7 @@ function detail(h){
   return `${pn(h)}
   <div class="hd"><img class="por tall" src="${h.c||h.p}" alt="${esc(h.n)} portrait" tabindex="0" role="button" aria-label="View ${esc(h.n)} art full screen">
   <div><h1>${esc(h.n)}</h1><p class="ttl">${esc(h.title)}</p><div class="tags">${tags}</div>
-  <dl class="facts"><div><dt>Series</dt><dd>${esc(S[h.s])}</dd></div><div><dt>Specialties</dt><dd>${esc(h.spec)}</dd></div><div><dt>Lane</dt><dd class="ln">${laneIco(h.lane)}${esc(h.lane)}</dd></div><div><dt>Difficulty</dt><dd class="dif" aria-label="${h.d} out of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=h.d?"on":""}" style="--j:${i}"></i>`).join("")}</dd></div>${xf(h)}</dl>
+  <dl class="facts"><div><dt>Series</dt><dd>${esc(S[h.s])}</dd></div><div><dt>Specialties</dt><dd>${esc(h.spec)}</dd></div><div><dt>${lanes(h).length>1?"Lanes":"Lane"}</dt><dd class="ln">${lanes(h).map(l=>`<span class="lnx">${laneIco(l)}${esc(l)}</span>`).join("")}</dd></div><div><dt>Difficulty</dt><dd class="dif" aria-label="${h.d} out of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=h.d?"on":""}" style="--j:${i}"></i>`).join("")}</dd></div>${xf(h)}</dl>
   <p class="ov">${esc(h.ov)}</p><blockquote>“${esc(h.q)}”</blockquote></div></div>
   <h2 class="rv">Kit</h2><div class="sel rv" role="tablist" aria-label="Skills">${h.skills.map((k,n)=>`<button type="button" role="tab" class="pick${n?"":" on"}" data-n="${n}" aria-selected="${!n}" aria-label="${esc(k.slot)}: ${esc(k.name)}"><span class="ic"><img src="${k.i}" alt=""></span><b>${esc(k.slot)}</b></button>`).join("")}</div><ol class="kit pickmode">${kit}</ol>${sth(h)}${itm(h)}${related(h)}`;
 }
@@ -90,6 +90,9 @@ function ico(k){
   const p={F:'<path d="M19 5L8 16M6 14l4 4M8 16l-3 3"/>',A:'<path d="M12 2l3 5v6H9V7zM9 13h6M12 13v8"/>',M:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',T:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',S:'<path d="M12 5v14M5 12h14"/>',K:'<circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'};
   return svg(p[k]||"");
 }
+function lanes(h){return[].concat(h.lane)}
+function shareLane(a,b){return lanes(a).some(l=>lanes(b).includes(l))}
+function laneTag(h){return `<span class="tag lane">${lanes(h).map(laneIco).join("")}${lanes(h).map(l=>esc(l)).join(" / ")}</span>`}
 function laneIco(l){
   const L={Top:"M3 21V3h18",Bot:"M3 21h18V3",Mid:"M3 21L21 3"};
   let g=Object.entries(L).map(([k,d])=>`<path d="${d}" ${k===l?'stroke="var(--accent)" stroke-width="3"':'stroke-opacity=".35"'}/>`).join("");
@@ -99,8 +102,8 @@ function laneIco(l){
 }
 function star(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>'}
 function related(h){
-  const sc=x=>(x.s===h.s?4:0)+(x.lane===h.lane?2:0)+(x.r.some(k=>h.r.includes(k))?1:0);
-  const why=x=>x.s===h.s?"Same series":x.lane===h.lane?"Same lane":x.r.some(k=>h.r.includes(k))?"Same class":"More to explore";
+  const sc=x=>(x.s===h.s?4:0)+(shareLane(x,h)?2:0)+(x.r.some(k=>h.r.includes(k))?1:0);
+  const why=x=>x.s===h.s?"Same series":shareLane(x,h)?"Same lane":x.r.some(k=>h.r.includes(k))?"Same class":"More to explore";
   const l=H.filter(x=>x!==h).map(x=>[x,sc(x)]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([x])=>x);
   if(!l.length)return"";
   return `<h2 class="rv">More heroes</h2><ul class="rel rv">${l.map(x=>`<li><a class="mini" href="#${slug(x.n)}"><img src="${x.c||x.p}" alt="" loading="lazy" decoding="async"><span><b>${esc(x.n)}</b><small>${why(x)}</small></span></a></li>`).join("")}</ul>`;
@@ -157,7 +160,7 @@ $("rand").addEventListener("click",()=>{const here=location.hash.slice(1),pool=H
 var flipNext=false;
 function sortList(l){
   const k=$("sort")?$("sort").value:"order",LO=["Top","Jungle","Mid","Bot","Roam"];
-  const by={az:(a,b)=>a.n.localeCompare(b.n),series:(a,b)=>a.s-b.s||a.n.localeCompare(b.n),lane:(a,b)=>LO.indexOf(a.lane)-LO.indexOf(b.lane)||a.n.localeCompare(b.n),diff:(a,b)=>a.d-b.d||a.n.localeCompare(b.n)}[k];
+  const by={az:(a,b)=>a.n.localeCompare(b.n),series:(a,b)=>a.s-b.s||a.n.localeCompare(b.n),lane:(a,b)=>LO.indexOf(lanes(a)[0])-LO.indexOf(lanes(b)[0])||a.n.localeCompare(b.n),diff:(a,b)=>a.d-b.d||a.n.localeCompare(b.n)}[k];
   if(by)l.sort(by);return l;
 }
 function captureRects(){const m={};$("grid").querySelectorAll(".card").forEach(c=>{m[c.getAttribute("href")]=c.getBoundingClientRect()});return m}
@@ -172,7 +175,7 @@ function playFlip(prev){
 $("sort").addEventListener("change",()=>{flipNext=true;$("grid").classList.add("flip");render();setTimeout(()=>$("grid").classList.remove("flip"),500)});
 /* FX17 lane map */
 (function(){
-  const LO=["Top","Jungle","Mid","Bot","Roam"],have=LO.filter(l=>H.some(h=>h.lane===l)),bar=$("lanebar"),pills=$("lanepills");
+  const LO=["Top","Jungle","Mid","Bot","Roam"],have=LO.filter(l=>H.some(h=>lanes(h).includes(l))),bar=$("lanebar"),pills=$("lanepills");
   pills.innerHTML=["All",...have].map(l=>`<button type="button" class="chip" data-l="${l==="All"?"":l}" aria-pressed="${l==="All"}">${l==="All"?"All lanes":l}</button>`).join("");
   bar.querySelectorAll(".lm").forEach(g=>{if(!have.includes(g.dataset.lane))g.classList.add("none");g.setAttribute("aria-pressed","false")});
   const sync=()=>{const v=$("lane").value;pills.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.l===v));bar.querySelectorAll(".lm").forEach(g=>g.setAttribute("aria-pressed",g.dataset.lane===v))};
@@ -185,7 +188,7 @@ $("sort").addEventListener("change",()=>{flipNext=true;$("grid").classList.add("
 /* FX19 hero of the day and stats strip */
 function dayHero(){const d=new Date();return H.length?Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%H.length:0}
 (function(){
-  const f=$("feat"),nums=[[H.length,"Heroes"],[new Set(H.map(h=>h.s)).size,"Series"],[new Set(H.map(h=>h.lane)).size,"Lanes"]];
+  const f=$("feat"),nums=[[H.length,"Heroes"],[new Set(H.map(h=>h.s)).size,"Series"],[new Set(H.flatMap(lanes)).size,"Lanes"]];
   f.insertAdjacentHTML("afterend",`<div class="stats" id="stats">${nums.map(([n,l])=>`<div class="stat"><b data-n="${n}">${n}</b><span>${l}</span></div>`).join("")}</div>`);
   const el=$("stats");if(calm.matches||!("IntersectionObserver" in window))return;
   el.querySelectorAll("b").forEach(b=>b.textContent="0");

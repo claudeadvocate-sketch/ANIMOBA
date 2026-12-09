@@ -1,7 +1,7 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
 const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
-const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:"Mid",d:4,
+const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:["Mid","Roam"],d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
 q:"Relax. I've already won. You're just catching up.",p:"images/satoru-gojo/portrait.webp",
 skills:[
@@ -11,7 +11,7 @@ skills:[
 {slot:"Ability 3",name:"Six Eyes: Flicker",i:"images/satoru-gojo/skill-4.webp",meta:[["Type","Dash"],["Cooldown","13s"],["Damage type","None"]],d:"Blinks 450 units, passing through units. On arrival, nearby enemies are revealed for 2s, and his next ability cast within 4s has 20% reduced cooldown."},
 {slot:"Ultimate",name:"Domain Expansion: Unlimited Void",i:"images/satoru-gojo/skill-5.webp",meta:[["Type","Area"],["Cooldown","110s"],["Damage type","Magic"]],d:"Expands a 700-radius domain for 3s. Enemy champions inside are stunned for 2.5s and take 60 (+25% AP) magic damage every 0.5s. Gojo moves and casts freely inside."}
 ]},
-{n:"Levi Ackerman",x:"images/levi-ackerman/art.webp",c:"images/levi-ackerman/card.webp",s:1,r:["A"],title:"Humanity's Strongest Soldier",spec:"Mobility, Burst",lane:"Jungle",d:5,
+{n:"Levi Ackerman",x:"images/levi-ackerman/art.webp",c:"images/levi-ackerman/card.webp",s:1,r:["A"],title:"Humanity's Strongest Soldier",spec:"Mobility, Burst",lane:["Jungle"],d:5,
 ov:"A ruthless, cleanliness-obsessed ace who treats the jungle like a rooftop. He zips between targets, shreds squishy carries, and is gone before anyone reacts. Every grapple has to count, since his gas runs on his cooldowns.",
 q:"Clean cuts. Clean kills. Try not to make a mess of it.",p:"images/levi-ackerman/portrait.webp",
 skills:[
@@ -21,7 +21,7 @@ skills:[
 {slot:"Ability 3",name:"Ackerman Reflex",i:"images/levi-ackerman/skill-4.webp",meta:[["Type","Evade"],["Cooldown","16s"],["Damage type","None"]],d:"Becomes untargetable for 0.6s while dodging 300 units. If an enemy attack or ability would have hit him, Grapple Anchor's cooldown is reduced by 50% and he gains a Momentum stack."},
 {slot:"Ultimate",name:"Titan-Killer Combination",i:"images/levi-ackerman/skill-5.webp",meta:[["Type","Targeted Dash"],["Cooldown","90s"],["Damage type","Physical"]],d:"Targets an enemy champion within 700 range. Levi becomes untargetable and lands 5 chained slashes over 2s, each dealing 80 (+45% bonus AD) physical damage, with each hit boosting the next by 10%. The final slash adds 15% of the target's missing health. A kill refunds 50% of the cooldown."}
 ]},
-{n:"Roronoa Zoro",x:"images/roronoa-zoro/art.webp",c:"images/roronoa-zoro/card.webp",s:2,r:["F"],title:"Pirate Hunter",spec:"Duelist, Sustain",lane:"Top",d:3,
+{n:"Roronoa Zoro",x:"images/roronoa-zoro/art.webp",c:"images/roronoa-zoro/card.webp",s:2,r:["F"],title:"Pirate Hunter",spec:"Duelist, Sustain",lane:["Top","Jungle"],d:3,
 ov:"A relentless three-sword duelist who never backs down from a 1v1. Zoro snowballs through trades and refuses to die when it matters. He may take the scenic route to lane, but once he arrives, nobody leaves.",
 q:"Wrong lane? No. The enemy just keeps showing up where I'm standing.",p:"images/roronoa-zoro/portrait.webp",
 skills:[
@@ -31,7 +31,7 @@ skills:[
 {slot:"Ability 3",name:"Santoryu Stance",i:"images/roronoa-zoro/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","15s"],["Damage type","None"]],d:"For 5s, he grips the third blade in his teeth: +20 armor and magic resist, 15% physical vamp, and his basic attacks hit in a short arc."},
 {slot:"Ultimate",name:"Asura: Ichibugin",i:"images/roronoa-zoro/skill-5.webp",meta:[["Type","Transformation"],["Cooldown","100s"],["Damage type","Physical"]],d:"For 6s, a demonic aura grants +30% attack speed, +20% movement speed, and 40% reduced ability cooldowns. His basic attacks slash in a cone. When Asura ends, he unleashes Ichibugin: a massive slash dealing 200 (+120% bonus AD) physical damage to all enemies in front of him."}
 ]},
-{n:"Riza Hawkeye",x:"images/riza-hawkeye/art.webp",c:"images/riza-hawkeye/card.webp",s:3,r:["K"],title:"The Hawk's Eye",spec:"Precision, Poke",lane:"Bot",d:3,
+{n:"Riza Hawkeye",x:"images/riza-hawkeye/art.webp",c:"images/riza-hawkeye/card.webp",s:3,r:["K"],title:"The Hawk's Eye",spec:"Precision, Poke",lane:["Bot"],d:3,
 ov:"A calm, deadly sniper whose bullets land exactly where she intends. She rewards patience and positioning, punishing anyone who steps into her sightline. Standing still is her superpower, as long as the team can protect her while she does it.",
 q:"Hold still. It'll be over before you hear it.",p:"images/riza-hawkeye/portrait.webp",
 skills:[
@@ -41,7 +41,7 @@ skills:[
 {slot:"Ability 3",name:"Spotter's Mark",i:"images/riza-hawkeye/skill-4.webp",meta:[["Type","Targeted"],["Cooldown","14s"],["Damage type","Physical"]],d:"Marks an enemy champion in sight for 5s, revealing them to her team. Her attacks against the marked target deal bonus physical damage equal to 5% of their max HP."},
 {slot:"Ultimate",name:"Eagle-Eye Verdict",i:"images/riza-hawkeye/skill-5.webp",meta:[["Type","Skillshot"],["Cooldown","100s"],["Damage type","Physical"]],d:"Sets up her rifle and channels for 1.5s (immobile) while a targeting line is revealed. She then fires a map-spanning round (3000 range). The first enemy champion hit takes 250 (+130% AD) physical damage plus 20% of their missing health, is stunned for 0.75s, and is revealed for 3s."}
 ]},
-{n:"Orihime Inoue",x:"images/orihime-inoue/art.webp",c:"images/orihime-inoue/card.webp",s:4,r:["S"],title:"Heart of the Six Flowers",spec:"Heal, Shield",lane:"Roam",d:2,
+{n:"Orihime Inoue",x:"images/orihime-inoue/art.webp",c:"images/orihime-inoue/card.webp",s:4,r:["S"],title:"Heart of the Six Flowers",spec:"Heal, Shield",lane:["Roam","Bot"],d:2,
 ov:"Orihime fights with kindness and an unshakable belief that nobody on her team should fall. Her fairies mend wounds and rewrite near-defeats, while Tsubaki reminds enemies she can bite back. Her kit turns bad trades into good ones.",
 q:"Nobody's falling today. Not on my watch!",p:"images/orihime-inoue/portrait.webp",
 skills:[
@@ -51,7 +51,7 @@ skills:[
 {slot:"Ability 3",name:"Soten Kisshun",i:"images/orihime-inoue/skill-4.webp",meta:[["Type","Targeted Heal"],["Cooldown","14s"],["Damage type","None"]],d:"Rejects an ally's recent harm, healing them for 100% of the damage they took in the last 3s (minimum 60 +30% AP, maximum 250 +60% AP)."},
 {slot:"Ultimate",name:"Shiten Koshun",i:"images/orihime-inoue/skill-5.webp",meta:[["Type","Area"],["Cooldown","120s"],["Damage type","None"]],d:"Projects a vast golden dome (650 radius) for 3s. Allies inside take 30% reduced damage and heal 250 (+100% AP) over the duration. Enemy projectiles that enter the dome are destroyed."}
 ]},
-{n:"Erza Scarlet",x:"images/erza-scarlet/art.webp",c:"images/erza-scarlet/card.webp",s:5,r:["T"],title:"Titania, the Fairy Queen",spec:"Stances, Engage",lane:"Top",d:4,
+{n:"Erza Scarlet",x:"images/erza-scarlet/art.webp",c:"images/erza-scarlet/card.webp",s:5,r:["T","F"],title:"Titania, the Fairy Queen",spec:"Stances, Engage",lane:["Top","Roam"],d:4,
 ov:"A disciplined knight who changes armor mid-fight to match whatever the battle demands. In Adamantine she is an unbreakable wall, and in Flame Empress she carves through anyone who gets close. Reading the fight and swapping at the right moment is what makes her a nightmare to lane against.",
 q:"Armor on. Anyone who threatens my guild goes through me first.",p:"images/erza-scarlet/portrait.webp",
 skills:[
@@ -61,7 +61,7 @@ skills:[
 {slot:"Ability 3",name:"Requip: Armor Swap",i:"images/erza-scarlet/skill-4.webp",meta:[["Type","Toggle"],["Cooldown","6s"],["Damage type","None"]],d:"Swaps between two armors, each lasting until swapped. Adamantine Armor: +30 armor and magic resist, and 20% tenacity. Flame Empress Armor: +15% damage dealt, and her basic attacks ignite enemies for 20 magic damage over 2s."},
 {slot:"Ultimate",name:"Purgatory Armor: Colossal Slam",i:"images/erza-scarlet/skill-5.webp",meta:[["Type","Targeted Area"],["Cooldown","100s"],["Damage type","Physical"]],d:"Erza leaps to a target location (range 700) in massive Purgatory Armor and lands with a giant mace strike. Enemies within 350 units take 120 (+60% bonus armor) physical damage and are knocked airborne for 1s. She then takes 40% reduced damage for 3s."}
 ]},
-{n:"Gaara",x:"images/gaara/art.webp",c:"images/gaara/card.webp",s:6,r:["T"],title:"The Sand Guardian",spec:"Shield, Control",lane:"Roam",d:3,
+{n:"Gaara",x:"images/gaara/art.webp",c:"images/gaara/card.webp",s:6,r:["T","M"],title:"The Sand Guardian",spec:"Shield, Control",lane:["Roam","Mid"],d:3,
 ov:"A guardian whose sand moves on his will, shielding his allies and crushing anyone who threatens them. Gaara locks enemies in place so his team can finish the job. The longer a fight drags on, the more his sand armor hardens around him.",
 q:"My sand protects what I choose. Choose carefully.",p:"images/gaara/portrait.webp",
 skills:[
@@ -71,7 +71,7 @@ skills:[
 {slot:"Ability 3",name:"Sand Coffin",i:"images/gaara/skill-4.webp",meta:[["Type","Area"],["Cooldown","14s"],["Damage type","Magic"]],d:"Targets a location (range 650). After 0.5s, sand seizes enemies within 300 units, rooting them for 1.25s and dealing 60 (+4% max HP) magic damage."},
 {slot:"Ultimate",name:"Sand Burial: Desert Funeral",i:"images/gaara/skill-5.webp",meta:[["Type","Targeted"],["Cooldown","110s"],["Damage type","Magic"]],d:"Engulfs an enemy champion within 700 range, lifting and stunning them for 1.5s, then crushes them for 200 (+10% max HP) magic damage. Other enemies within 400 units of the target are slowed 40% for 2s."}
 ]},
-{n:"Tanjiro Kamado",x:"images/tanjiro-kamado/art.webp",c:"images/tanjiro-kamado/card.webp",s:7,r:["F"],title:"The Kind-Hearted Slayer",spec:"Sustain, Combo",lane:"Jungle",d:3,
+{n:"Tanjiro Kamado",x:"images/tanjiro-kamado/art.webp",c:"images/tanjiro-kamado/card.webp",s:7,r:["F"],title:"The Kind-Hearted Slayer",spec:"Sustain, Combo",lane:["Jungle","Top"],d:3,
 ov:"A kind-hearted swordsman who simply refuses to stay down. Water Breathing keeps him flowing and healthy through the jungle, while Hinokami Kagura turns stubborn determination into raw burst. His nose for blood leads him straight to the weakest enemy.",
 q:"Still standing. Still breathing. Still fighting.",p:"images/tanjiro-kamado/portrait.webp",
 skills:[
@@ -81,7 +81,7 @@ skills:[
 {slot:"Ability 3",name:"Total Concentration Breathing",i:"images/tanjiro-kamado/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","15s"],["Damage type","None"]],d:"For 4s, he steadies his breathing: +20% attack speed, +25% tenacity, and heals 100 (+50% bonus AD) over the duration."},
 {slot:"Ultimate",name:"Hinokami Kagura: Sun Halo Dragon Dance",i:"images/tanjiro-kamado/skill-5.webp",meta:[["Type","Transformation"],["Cooldown","100s"],["Damage type","Physical"]],d:"For 6s, his blade ignites. His abilities deal 40 (+30% bonus AD) bonus magic damage, he heals for 12% of damage dealt, and every 2s a Sun Halo bursts around him for 80 (+50% bonus AD) physical damage."}
 ]},
-{n:"All Might",x:"images/all-might/art.webp",c:"images/all-might/card.webp",s:8,r:["F"],title:"The Symbol of Peace",spec:"Burst, Knockback",lane:"Top",d:2,
+{n:"All Might",x:"images/all-might/art.webp",c:"images/all-might/card.webp",s:8,r:["F"],title:"The Symbol of Peace",spec:"Burst, Knockback",lane:["Top"],d:2,
 ov:"The world's greatest hero holds the lane like a wall that hits back. He grows stronger with every blow he takes and ends fights with a single earth-shaking barrage. Just remember that even the Symbol of Peace gets winded.",
 q:"Stand behind me. This lane is already safe.",p:"images/all-might/portrait.webp",
 skills:[
@@ -91,7 +91,7 @@ skills:[
 {slot:"Ability 3",name:"Muscle Form",i:"images/all-might/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","16s"],["Damage type","None"]],d:"For 4s, he inflates to full muscle form: +35 armor and magic resist, +30% tenacity, and his basic attacks deal 20% bonus damage."},
 {slot:"Ultimate",name:"United States of Smash",i:"images/all-might/skill-5.webp",meta:[["Type","Area"],["Cooldown","110s"],["Damage type","Physical"]],d:"Winds up for 0.75s, then unleashes a barrage of punches in a wide cone (range 750). Enemies hit take 300 (+150% bonus AD) physical damage and are knocked back 400 units. Afterward he is winded, losing 20% movement speed for 2s."}
 ]},
-{n:"Killua Zoldyck",x:"images/killua-zoldyck/art.webp",c:"images/killua-zoldyck/card.webp",s:9,r:["A"],title:"The Lightning Assassin",spec:"Speed, Stun",lane:"Jungle",d:4,
+{n:"Killua Zoldyck",x:"images/killua-zoldyck/art.webp",c:"images/killua-zoldyck/card.webp",s:9,r:["A"],title:"The Lightning Assassin",spec:"Speed, Stun",lane:["Jungle","Mid"],d:4,
 ov:"A prodigy raised as a killer who has chosen a different path. He strikes with lightning in an instant and is gone before the shock fades. Chaining Static stacks into back-to-back stuns is what makes him lethal in skilled hands.",
 q:"Blink and you'll miss me. Actually, you probably already did.",p:"images/killua-zoldyck/portrait.webp",
 skills:[
