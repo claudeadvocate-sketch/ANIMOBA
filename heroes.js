@@ -1,5 +1,5 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
-const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End"];
+const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
 const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:["Mid","Roam"],d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
@@ -110,6 +110,16 @@ skills:[
 {slot:"Ability 2",name:"Judradjim",i:"images/frieren/skill-3.webp",meta:[["Type","Targeted"],["Cooldown","9s"],["Damage type","Magic"]],d:"Calls down lightning on an enemy champion within 700 range, dealing 90 (+60% AP) magic damage. The bolt then arcs to up to 2 nearby enemies for 50% damage."},
 {slot:"Ability 3",name:"Flight Magic",i:"images/frieren/skill-4.webp",meta:[["Type","Dash"],["Cooldown","14s"],["Damage type","None"]],d:"Takes to the air and flies 450 units, passing over terrain. On arrival, she raises a barrier that absorbs 80 (+40% AP) damage for 1.5s."},
 {slot:"Ultimate",name:"Full Mana Release: Century Barrage",i:"images/frieren/skill-5.webp",meta:[["Type","Area"],["Cooldown","110s"],["Damage type","Magic"]],d:"After a 0.75s cast, she releases her full mana, raining Zoltraak across a 600-radius area for 2s. Enemies inside take 50 (+30% AP) magic damage every 0.5s and are slowed 40%. Frieren can keep moving at half speed while it rains."}
+]},
+{n:"Spike Spiegel",x:"images/spike-spiegel/art.webp",c:"images/spike-spiegel/card.webp",s:11,r:["K","A"],title:"The Space Cowboy",spec:"Mobility, Burst",lane:["Bot","Jungle"],d:4,
+ov:"A laid-back bounty hunter who fights like jazz: loose, improvised, and impossible to pin down. Spike closes the gap with martial arts, then slips away to unload pistol fire. The closer the fight gets, the better he looks.",
+q:"Keep it loose. The best fights are improvised.",p:"images/spike-spiegel/portrait.webp",
+skills:[
+{slot:"Passive",name:"Jeet Kune Do",i:"images/spike-spiegel/skill-1.webp",meta:[["Trigger","Third consecutive basic attack on the same enemy champion"],["Cooldown","6s"]],d:"The third attack becomes a roundhouse kick dealing 50 (+40% AD) bonus physical damage and knocking the target back 200 units. His next ability within 2s has 15% reduced cooldown."},
+{slot:"Ability 1",name:"Double Tap",i:"images/spike-spiegel/skill-2.webp",meta:[["Type","Skillshot"],["Cooldown","7s"],["Damage type","Physical"]],d:"Fires two rapid shots in a line (range 650), each dealing 40 (+50% AD) physical damage. A target hit by both shots is slowed 25% for 1.5s."},
+{slot:"Ability 2",name:"Roll and Shoot",i:"images/spike-spiegel/skill-3.webp",meta:[["Type","Dash"],["Cooldown","9s"],["Damage type","Physical"]],d:"Rolls 400 units in a chosen direction and snaps off a shot at the nearest enemy champion, dealing 50 (+50% AD) physical damage."},
+{slot:"Ability 3",name:"Swordfish II: Strafing Run",i:"images/spike-spiegel/skill-4.webp",meta:[["Type","Skillshot"],["Cooldown","16s"],["Damage type","Physical"]],d:"Calls in the Swordfish II for a fly-by along a line (range 1100). After 0.75s, missiles strike enemies in its path for 90 (+70% AD) physical damage and slow them 30% for 1.5s."},
+{slot:"Ultimate",name:"Dead or Alive",i:"images/spike-spiegel/skill-5.webp",meta:[["Type","Targeted"],["Cooldown","90s"],["Damage type","Physical"]],d:"Puts a bounty on an enemy champion within 700 range for 6s. Spike deals 25% more damage to them, gains +25% movement speed toward them, and +30% attack speed while attacking them. If they die, 50% of the cooldown is refunded and he heals 15% of his max HP."}
 ]}
 ];
 
@@ -158,5 +168,9 @@ const UP={
 "Frieren":{dm:5,to:2,pri:"Magic",rng:"Ranged",res:"Mana",fl:0,
  s:[1080,92,760,105,46,4.5,0.62,0.018,5,0.6,3.6,0.32,310,1.3,600],
  k:[[7,70,900,0],[9,65,700,0],[14,55,450,0],[110,260,0,600]],
- it:["Frieren’s Staff","Staff","Frieren only. Mana Suppression needs only 3 s without dealing damage, and Century Barrage lasts 0.5 s longer.",14500]}
+ it:["Frieren’s Staff","Staff","Frieren only. Mana Suppression needs only 3 s without dealing damage, and Century Barrage lasts 0.5 s longer.",14500]},
+"Spike Spiegel":{dm:4,to:2,pri:"Physical",rng:"Ranged",res:"Ammo",fl:1,
+ s:[1230,104,180,0,62,9,0.92,0.042,8,0.9,1.7,0.25,320,1.6,525],
+ k:[[7,20,650,0],[9,15,400,0],[16,35,1100,0],[90,60,700,0]],
+ it:["Jericho 941","Firearm","Spike only. Jeet Kune Do’s roundhouse kick knocks back 100 units farther, and Dead or Alive refunds 70% of its cooldown instead of 50%.",14000]}
 };
