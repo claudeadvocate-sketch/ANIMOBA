@@ -1,5 +1,5 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
-const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba"];
+const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba","Dragon Ball Z"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
 const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:["Mid","Roam"],d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
@@ -130,6 +130,16 @@ skills:[
 {slot:"Ability 2",name:"Purification",i:"images/aqua/skill-3.webp",meta:[["Type","Targeted"],["Cooldown","14s"],["Damage type","None"]],d:"Cleanses all debuffs from an ally (or herself) and heals them for 60 (+40% AP). They are immune to crowd control for 0.75s."},
 {slot:"Ability 3",name:"Party Trick: Nature’s Beauty",i:"images/aqua/skill-4.webp",meta:[["Type","Area"],["Cooldown","12s"],["Damage type","None"]],d:"Performs a dazzling water show at a target location (range 600). For 2.5s, enemies in a 350-radius area are disarmed and slowed 30% as they watch."},
 {slot:"Ultimate",name:"Resurrection",i:"images/aqua/skill-5.webp",meta:[["Type","Targeted"],["Cooldown","140s"],["Damage type","None"]],d:"Blesses an allied champion anywhere on the map for 4s. If they would die, they are instead restored to 30% max HP and gain 2s of invulnerability. If it is never triggered, the blessing heals them for 100 (+50% AP) over its duration."}
+]},
+{n:"Son Goku",x:"images/son-goku/art.webp",c:"images/son-goku/card.webp",s:13,r:["F","A"],title:"Earth’s Mightiest Saiyan",spec:"Mobility, Burst",lane:["Jungle","Top"],d:3,
+ov:"A cheerful Saiyan who gets stronger the harder the fight gets. He zips across the map with Instant Transmission, blasts enemies with Kamehameha, and goes Super Saiyan the moment the stakes rise. His hunger for a good fight is matched only by his appetite.",
+q:"Now it's getting fun! Don't hold back on me!",p:"images/son-goku/portrait.webp",
+skills:[
+{slot:"Passive",name:"Saiyan Appetite",i:"images/son-goku/skill-1.webp",meta:[["Trigger","Killing a jungle monster"],["Cooldown","None (stacks last 6s)"]],d:"Heals 8% of his max HP and grants +10% attack speed per stack (max 3) for 6s."},
+{slot:"Ability 1",name:"Kamehameha",i:"images/son-goku/skill-2.webp",meta:[["Type","Skillshot"],["Cooldown","9s"],["Damage type","Magic"]],d:"Charges for 0.5s, then fires a beam of ki (range 800) that deals 110 (+70% bonus AD) magic damage to all enemies in a line."},
+{slot:"Ability 2",name:"Instant Transmission",i:"images/son-goku/skill-3.webp",meta:[["Type","Teleport"],["Cooldown","13s"],["Damage type","None"]],d:"Locks onto a presence and teleports to a target location (range 900). His next basic attack within 3s deals 40 (+40% bonus AD) bonus magic damage."},
+{slot:"Ability 3",name:"Kaioken",i:"images/son-goku/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","15s"],["Damage type","None"]],d:"Spends 6% of his current HP. For 4s, he gains +30% attack speed and +20% movement speed, and his next ability deals 20% bonus damage."},
+{slot:"Ultimate",name:"Super Saiyan: Golden Warrior",i:"images/son-goku/skill-5.webp",meta:[["Type","Transformation"],["Cooldown","110s"],["Damage type","Physical / Magic"]],d:"For 8s, his hair surges gold: +40% bonus AD, +20% movement speed, 25% damage reduction, and 30% reduced ability cooldowns. While transformed, Kamehameha becomes Super Kamehameha, with 50% more width and damage."}
 ]}
 ];
 
@@ -186,5 +196,9 @@ const UP={
 "Aqua":{dm:1,to:3,pri:"Magic",rng:"Ranged",res:"Divinity",fl:0,
  s:[1340,118,680,92,44,4.2,0.6,0.015,8,0.9,3.2,0.33,300,1.2,500],
  k:[[8,55,700,0],[14,75,0,0],[12,85,600,350],[140,240,0,0]],
- it:["Hagoromo","Divine Robe","Aqua only. Purification’s crowd control immunity lasts 0.5 s longer, and Resurrection’s invulnerability lasts 1 s longer.",13500]}
+ it:["Hagoromo","Divine Robe","Aqua only. Purification’s crowd control immunity lasts 0.5 s longer, and Resurrection’s invulnerability lasts 1 s longer.",13500]},
+"Son Goku":{dm:4,to:3,pri:"Hybrid",rng:"Melee",res:"Ki",fl:1,
+ s:[1470,126,400,25,65,9.6,0.9,0.034,9,1,2.1,0.3,318,1.7,250],
+ k:[[9,60,800,0],[13,50,900,0],[15,40,0,0],[110,120,0,0]],
+ it:["Turtle School Gi","Costume","Goku only. Super Saiyan lasts 2 s longer, and Kaioken costs 4% of his current HP instead of 6%.",14500]}
 };
