@@ -1,5 +1,5 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
-const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter"];
+const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
 const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:["Mid","Roam"],d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
@@ -100,6 +100,16 @@ skills:[
 {slot:"Ability 2",name:"Godspeed",i:"images/killua-zoldyck/skill-3.webp",meta:[["Type","Dash"],["Cooldown","11s"],["Damage type","Magic"]],d:"Becomes lightning and dashes 500 units through enemies, dealing 70 (+50% bonus AD) magic damage. Hitting a champion refunds 3s of this cooldown."},
 {slot:"Ability 3",name:"Silent Step",i:"images/killua-zoldyck/skill-4.webp",meta:[["Type","Stealth"],["Cooldown","16s"],["Damage type","Physical"]],d:"Camouflages for 2s with +20% movement speed. His first basic attack from stealth ends it and deals 40 (+40% bonus AD) bonus physical damage."},
 {slot:"Ultimate",name:"Godspeed: Full Output",i:"images/killua-zoldyck/skill-5.webp",meta:[["Type","Transformation"],["Cooldown","100s"],["Damage type","Magic"]],d:"For 5s, he lights up with lightning: +35% movement speed, +30% attack speed, and ignores unit collision. His basic attacks chain to up to 2 nearby enemies for 50% damage, applying Static to each."}
+]},
+{n:"Frieren",x:"images/frieren/art.webp",c:"images/frieren/card.webp",s:10,r:["M"],title:"The Thousand-Year Mage",spec:"Poke, Mobility",lane:["Mid","Bot"],d:3,
+ov:"A calm elf mage who has lived a thousand years and keeps most of her power hidden. She out-patiences opponents, striking from range with precise spells and revealing her true strength only when it counts. Waiting for the perfect moment is her greatest weapon.",
+q:"Take your time. I have plenty of it.",p:"images/frieren/portrait.webp",
+skills:[
+{slot:"Passive",name:"Mana Suppression",i:"images/frieren/skill-1.webp",meta:[["Trigger","Going 4s without dealing damage"],["Cooldown","None (until consumed)"]],d:"Her mana is hidden away. Her next ability deals 25% bonus damage and ignores 15% of the target's magic resist."},
+{slot:"Ability 1",name:"Zoltraak",i:"images/frieren/skill-2.webp",meta:[["Type","Skillshot"],["Cooldown","7s"],["Damage type","Magic"]],d:"Fires a piercing beam of concentrated mana (range 900) that deals 100 (+70% AP) magic damage to all enemies in a line."},
+{slot:"Ability 2",name:"Judradjim",i:"images/frieren/skill-3.webp",meta:[["Type","Targeted"],["Cooldown","9s"],["Damage type","Magic"]],d:"Calls down lightning on an enemy champion within 700 range, dealing 90 (+60% AP) magic damage. The bolt then arcs to up to 2 nearby enemies for 50% damage."},
+{slot:"Ability 3",name:"Flight Magic",i:"images/frieren/skill-4.webp",meta:[["Type","Dash"],["Cooldown","14s"],["Damage type","None"]],d:"Takes to the air and flies 450 units, passing over terrain. On arrival, she raises a barrier that absorbs 80 (+40% AP) damage for 1.5s."},
+{slot:"Ultimate",name:"Full Mana Release: Century Barrage",i:"images/frieren/skill-5.webp",meta:[["Type","Area"],["Cooldown","110s"],["Damage type","Magic"]],d:"After a 0.75s cast, she releases her full mana, raining Zoltraak across a 600-radius area for 2s. Enemies inside take 50 (+30% AP) magic damage every 0.5s and are slowed 40%. Frieren can keep moving at half speed while it rains."}
 ]}
 ];
 
@@ -144,5 +154,9 @@ const UP={
 "Killua Zoldyck":{dm:4,to:2,pri:"Hybrid",rng:"Melee",res:"Aura",fl:1,
  s:[1250,108,250,0,66,9.2,1,.038,7,.8,1.5,.22,330,1.8,250],
  k:[[8,25,650,0],[11,35,500,0],[16,30,0,0],[100,70,0,0]],
- it:["Killua’s Yo-Yos","Weapon","Killua only. Godspeed refunds 4 s instead of 3 s on a champion hit, and Static stacks last 2 s longer.",13000]}
+ it:["Killua’s Yo-Yos","Weapon","Killua only. Godspeed refunds 4 s instead of 3 s on a champion hit, and Static stacks last 2 s longer.",13000]},
+"Frieren":{dm:5,to:2,pri:"Magic",rng:"Ranged",res:"Mana",fl:0,
+ s:[1080,92,760,105,46,4.5,0.62,0.018,5,0.6,3.6,0.32,310,1.3,600],
+ k:[[7,70,900,0],[9,65,700,0],[14,55,450,0],[110,260,0,600]],
+ it:["Frieren’s Staff","Staff","Frieren only. Mana Suppression needs only 3 s without dealing damage, and Century Barrage lasts 0.5 s longer.",14500]}
 };
