@@ -1,5 +1,5 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
-const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop"];
+const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
 const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:["Mid","Roam"],d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
@@ -120,6 +120,16 @@ skills:[
 {slot:"Ability 2",name:"Roll and Shoot",i:"images/spike-spiegel/skill-3.webp",meta:[["Type","Dash"],["Cooldown","9s"],["Damage type","Physical"]],d:"Rolls 400 units in a chosen direction and snaps off a shot at the nearest enemy champion, dealing 50 (+50% AD) physical damage."},
 {slot:"Ability 3",name:"Swordfish II: Strafing Run",i:"images/spike-spiegel/skill-4.webp",meta:[["Type","Skillshot"],["Cooldown","16s"],["Damage type","Physical"]],d:"Calls in the Swordfish II for a fly-by along a line (range 1100). After 0.75s, missiles strike enemies in its path for 90 (+70% AD) physical damage and slow them 30% for 1.5s."},
 {slot:"Ultimate",name:"Dead or Alive",i:"images/spike-spiegel/skill-5.webp",meta:[["Type","Targeted"],["Cooldown","90s"],["Damage type","Physical"]],d:"Puts a bounty on an enemy champion within 700 range for 6s. Spike deals 25% more damage to them, gains +25% movement speed toward them, and +30% attack speed while attacking them. If they die, 50% of the cooldown is refunded and he heals 15% of his max HP."}
+]},
+{n:"Aqua",x:"images/aqua/art.webp",c:"images/aqua/card.webp",s:12,r:["S"],title:"Goddess of Water",spec:"Cleanse, Heal",lane:["Roam","Bot"],d:2,
+ov:"A self-proclaimed goddess whose divine power is real, even if her judgment is not. She purifies debuffs, heals allies, and can pull a fallen hero back from the brink, all while demanding praise. Her kit shines when the team actually treats her like a goddess.",
+q:"A goddess has arrived. Try to look grateful.",p:"images/aqua/portrait.webp",
+skills:[
+{slot:"Passive",name:"Waterworks Wail",i:"images/aqua/skill-1.webp",meta:[["Trigger","Dropping below 30% HP"],["Cooldown","60s"]],d:"Aqua bursts into tears, gaining an 80 (+30% AP) shield for 2s. Enemies within 400 units are slowed 30% for 1.5s."},
+{slot:"Ability 1",name:"Holy Water Bolt",i:"images/aqua/skill-2.webp",meta:[["Type","Skillshot"],["Cooldown","8s"],["Damage type","Magic"]],d:"Hurls a bolt of blessed water (range 700). Enemies hit take 70 (+55% AP) magic damage and are slowed 20% for 1s; allies hit are healed for 70 (+55% AP)."},
+{slot:"Ability 2",name:"Purification",i:"images/aqua/skill-3.webp",meta:[["Type","Targeted"],["Cooldown","14s"],["Damage type","None"]],d:"Cleanses all debuffs from an ally (or herself) and heals them for 60 (+40% AP). They are immune to crowd control for 0.75s."},
+{slot:"Ability 3",name:"Party Trick: Nature’s Beauty",i:"images/aqua/skill-4.webp",meta:[["Type","Area"],["Cooldown","12s"],["Damage type","None"]],d:"Performs a dazzling water show at a target location (range 600). For 2.5s, enemies in a 350-radius area are disarmed and slowed 30% as they watch."},
+{slot:"Ultimate",name:"Resurrection",i:"images/aqua/skill-5.webp",meta:[["Type","Targeted"],["Cooldown","140s"],["Damage type","None"]],d:"Blesses an allied champion anywhere on the map for 4s. If they would die, they are instead restored to 30% max HP and gain 2s of invulnerability. If it is never triggered, the blessing heals them for 100 (+50% AP) over its duration."}
 ]}
 ];
 
@@ -172,5 +182,9 @@ const UP={
 "Spike Spiegel":{dm:4,to:2,pri:"Physical",rng:"Ranged",res:"Ammo",fl:1,
  s:[1230,104,180,0,62,9,0.92,0.042,8,0.9,1.7,0.25,320,1.6,525],
  k:[[7,20,650,0],[9,15,400,0],[16,35,1100,0],[90,60,700,0]],
- it:["Jericho 941","Firearm","Spike only. Jeet Kune Do’s roundhouse kick knocks back 100 units farther, and Dead or Alive refunds 70% of its cooldown instead of 50%.",14000]}
+ it:["Jericho 941","Firearm","Spike only. Jeet Kune Do’s roundhouse kick knocks back 100 units farther, and Dead or Alive refunds 70% of its cooldown instead of 50%.",14000]},
+"Aqua":{dm:1,to:3,pri:"Magic",rng:"Ranged",res:"Divinity",fl:0,
+ s:[1340,118,680,92,44,4.2,0.6,0.015,8,0.9,3.2,0.33,300,1.2,500],
+ k:[[8,55,700,0],[14,75,0,0],[12,85,600,350],[140,240,0,0]],
+ it:["Hagoromo","Divine Robe","Aqua only. Purification’s crowd control immunity lasts 0.5 s longer, and Resurrection’s invulnerability lasts 1 s longer.",13500]}
 };
