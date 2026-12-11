@@ -1,5 +1,5 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
-const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba","Dragon Ball Z"];
+const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba","Dragon Ball Z","JoJo’s Bizarre Adventure: Stardust Crusaders"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
 const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:["Mid","Roam"],d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
@@ -140,6 +140,16 @@ skills:[
 {slot:"Ability 2",name:"Instant Transmission",i:"images/son-goku/skill-3.webp",meta:[["Type","Teleport"],["Cooldown","13s"],["Damage type","None"]],d:"Locks onto a presence and teleports to a target location (range 900). His next basic attack within 3s deals 40 (+40% bonus AD) bonus magic damage."},
 {slot:"Ability 3",name:"Kaioken",i:"images/son-goku/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","15s"],["Damage type","None"]],d:"Spends 6% of his current HP. For 4s, he gains +30% attack speed and +20% movement speed, and his next ability deals 20% bonus damage."},
 {slot:"Ultimate",name:"Super Saiyan: Golden Warrior",i:"images/son-goku/skill-5.webp",meta:[["Type","Transformation"],["Cooldown","110s"],["Damage type","Physical / Magic"]],d:"For 8s, his hair surges gold: +40% bonus AD, +20% movement speed, 25% damage reduction, and 30% reduced ability cooldowns. While transformed, Kamehameha becomes Super Kamehameha, with 50% more width and damage."}
+]},
+{n:"Jotaro Kujo",x:"images/jotaro-kujo/art.webp",c:"images/jotaro-kujo/card.webp",s:14,r:["F"],title:"The Stand Master",spec:"Burst, Time",lane:["Top"],d:4,
+ov:"A stoic delinquent whose Stand hits as hard as it looks. Star Platinum fights beside him with blistering barrages, and when things get serious he stops time itself. Every punch is precise, and the player has to be too.",
+q:"Don't blink. You won't like what you miss.",p:"images/jotaro-kujo/portrait.webp",
+skills:[
+{slot:"Passive",name:"Star Platinum",i:"images/jotaro-kujo/skill-1.webp",meta:[["Trigger","Casting an ability"],["Cooldown","None (stacks last 4s)"]],d:"Each cast grants an Ora stack (max 3): +8% attack speed per stack. At 3 stacks, his next basic attack becomes an Ora Barrage of 3 rapid punches, each dealing 30 (+35% bonus AD) physical damage, and consumes all stacks."},
+{slot:"Ability 1",name:"Ora Ora Rush",i:"images/jotaro-kujo/skill-2.webp",meta:[["Type","Skillshot"],["Cooldown","7s"],["Damage type","Physical"]],d:"Star Platinum unleashes a flurry of punches in a short line (range 450), hitting 4 times for 25 (+25% bonus AD) physical damage each."},
+{slot:"Ability 2",name:"Star Finger",i:"images/jotaro-kujo/skill-3.webp",meta:[["Type","Skillshot"],["Cooldown","10s"],["Damage type","Physical"]],d:"Star Platinum extends a finger (range 700) that pierces the first enemy hit for 100 (+70% bonus AD) physical damage and slows them 30% for 1.5s."},
+{slot:"Ability 3",name:"Stand Guard",i:"images/jotaro-kujo/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","14s"],["Damage type","None"]],d:"For 1.5s, Star Platinum guards him: damage from the front is reduced by 50% and the first projectile ability is blocked. He gains +20% attack speed for 2s afterward."},
+{slot:"Ultimate",name:"Star Platinum: The World",i:"images/jotaro-kujo/skill-5.webp",meta:[["Type","Area"],["Cooldown","120s"],["Damage type","Physical"]],d:"Stops time for 2s in a 600-radius around Jotaro. Enemy champions inside are frozen and cannot act, while Jotaro moves and attacks freely. Damage dealt to them is held and applied when time resumes, plus 150 (+100% bonus AD) physical bonus damage."}
 ]}
 ];
 
@@ -200,5 +210,9 @@ const UP={
 "Son Goku":{dm:4,to:3,pri:"Hybrid",rng:"Melee",res:"Ki",fl:1,
  s:[1470,126,400,25,65,9.6,0.9,0.034,9,1,2.1,0.3,318,1.7,250],
  k:[[9,60,800,0],[13,50,900,0],[15,40,0,0],[110,120,0,0]],
- it:["Turtle School Gi","Costume","Goku only. Super Saiyan lasts 2 s longer, and Kaioken costs 4% of his current HP instead of 6%.",14500]}
+ it:["Turtle School Gi","Costume","Goku only. Super Saiyan lasts 2 s longer, and Kaioken costs 4% of his current HP instead of 6%.",14500]},
+"Jotaro Kujo":{dm:4,to:3,pri:"Physical",rng:"Melee",res:"Spirit",fl:1,
+ s:[1510,133,350,20,67,9.8,0.78,0.028,11,1.15,1.8,0.26,312,1.2,250],
+ k:[[7,40,450,0],[10,50,700,0],[14,45,0,0],[120,150,0,600]],
+ it:["Jotaro’s Gakuran","Uniform","Jotaro only. Star Platinum: The World lasts 0.5 s longer, and Stand Guard reduces frontal damage by 60% instead of 50%.",15000]}
 };
