@@ -1,5 +1,5 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
-const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba","Dragon Ball Z","JoJo’s Bizarre Adventure: Stardust Crusaders","The Rising of the Shield Hero"];
+const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba","Dragon Ball Z","JoJo’s Bizarre Adventure: Stardust Crusaders","The Rising of the Shield Hero","Fate/stay night"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
 const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:["Mid","Roam"],d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
@@ -160,6 +160,16 @@ skills:[
 {slot:"Ability 2",name:"Shield Prison",i:"images/naofumi-iwatani/skill-3.webp",meta:[["Type","Targeted"],["Cooldown","13s"],["Damage type","Magic"]],d:"Traps an enemy champion within 650 range in a cage of shields. After 0.5s, they are rooted for 1.25s and take 70 (+30% bonus armor) magic damage."},
 {slot:"Ability 3",name:"Counter Shield",i:"images/naofumi-iwatani/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","14s"],["Damage type","Physical"]],d:"Braces behind his shield for 1.5s, taking 40% reduced damage. When it ends, he releases the damage he took during that time as physical damage (max 300) to enemies within 350 units."},
 {slot:"Ultimate",name:"Shield of Rage: Curse Series",i:"images/naofumi-iwatani/skill-5.webp",meta:[["Type","Transformation"],["Cooldown","110s"],["Damage type","Magic"]],d:"Cursed flames burst from his shield, taunting enemy champions within 450 units for 1.25s. For 6s, he gains +60 armor and magic resist and reflects 30% of damage taken as magic damage to the attacker."}
+]},
+{n:"Archer (EMIYA)",x:"images/archer-emiya/art.webp",c:"images/archer-emiya/card.webp",s:16,r:["K"],title:"The Unlimited Blade",spec:"Poke, Utility",lane:["Bot","Mid"],d:4,
+ov:"A battle-worn archer who builds his arsenal from nothing but experience. He rains projected blades from range, shields allies with Rho Aias, and turns the battlefield into a wasteland of swords. He rewards smart positioning and punishes anyone who lets him get set up.",
+q:"Every blade here has a purpose. Let me show you.",p:"images/archer-emiya/portrait.webp",
+skills:[
+{slot:"Passive",name:"Trace On",i:"images/archer-emiya/skill-1.webp",meta:[["Trigger","Casting an ability"],["Cooldown","None (lasts 3s)"]],d:"His next basic attack within 3s projects a blade that deals 35 (+40% AD) bonus physical damage and splashes 50% damage to enemies within 200 units of the target."},
+{slot:"Ability 1",name:"Kanshou & Bakuya",i:"images/archer-emiya/skill-2.webp",meta:[["Type","Skillshot"],["Cooldown","7s"],["Damage type","Physical"]],d:"Hurls twin blades in a curved path (range 650) that return to him, dealing 50 (+55% AD) physical damage on the way out and again on the way back. A blade stays lodged in each enemy champion hit for 4s."},
+{slot:"Ability 2",name:"Rho Aias",i:"images/archer-emiya/skill-3.webp",meta:[["Type","Targeted Shield"],["Cooldown","14s"],["Damage type","None"]],d:"Projects a seven-layered shield on an ally (or himself) for 3s, absorbing 110 (+60% bonus AD) damage."},
+{slot:"Ability 3",name:"Broken Phantasm",i:"images/archer-emiya/skill-4.webp",meta:[["Type","Targeted Area"],["Cooldown","12s"],["Damage type","Physical"]],d:"Detonates every blade lodged in enemies within 900 range. Each blade deals 60 (+50% AD) physical damage to its host and 50% damage to enemies within 250 units."},
+{slot:"Ultimate",name:"Unlimited Blade Works",i:"images/archer-emiya/skill-5.webp",meta:[["Type","Area"],["Cooldown","100s"],["Damage type","Physical"]],d:"Projects a wasteland of swords in a 650-radius around him for 5s. Enemies inside are slowed 30% and take 40 (+25% AD) physical damage every 0.5s. While inside, Archer gains +30% attack speed and 25% reduced ability cooldowns."}
 ]}
 ];
 
@@ -228,5 +238,9 @@ const UP={
 "Naofumi Iwatani":{dm:2,to:5,pri:"Hybrid",rng:"Melee",res:"Resolve",fl:1,
  s:[1640,150,380,22,50,5.5,0.66,0.018,16,1.5,3.1,0.38,304,1.1,250],
  k:[[8,45,650,0],[13,60,650,0],[14,50,0,350],[110,120,0,450]],
- it:["Hero’s Cloak","Cloak","Naofumi only. Counter Shield’s damage cap rises to 400, and Shield of Rage: Curse Series lasts 2 s longer.",14000]}
+ it:["Hero’s Cloak","Cloak","Naofumi only. Counter Shield’s damage cap rises to 400, and Shield of Rage: Curse Series lasts 2 s longer.",14000]},
+"Archer (EMIYA)":{dm:4,to:2,pri:"Physical",rng:"Ranged",res:"Prana",fl:0,
+ s:[1190,101,480,50,61,9,0.84,0.036,7,0.8,1.9,0.25,315,1.4,625],
+ k:[[7,55,650,0],[14,70,0,0],[12,60,900,250],[100,180,0,650]],
+ it:["Counter Guardian’s Mantle","Mantle","Archer only. Rho Aias lasts 1 s longer, and Unlimited Blade Works lasts 1 s longer.",14500]}
 };
