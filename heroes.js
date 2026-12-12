@@ -1,5 +1,5 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
-const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba","Dragon Ball Z","JoJo’s Bizarre Adventure: Stardust Crusaders","The Rising of the Shield Hero","Fate/stay night"];
+const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba","Dragon Ball Z","JoJo’s Bizarre Adventure: Stardust Crusaders","The Rising of the Shield Hero","Fate/stay night","Code Geass"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
 const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:["Mid","Roam"],d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
@@ -170,6 +170,16 @@ skills:[
 {slot:"Ability 2",name:"Rho Aias",i:"images/archer-emiya/skill-3.webp",meta:[["Type","Targeted Shield"],["Cooldown","14s"],["Damage type","None"]],d:"Projects a seven-layered shield on an ally (or himself) for 3s, absorbing 110 (+60% bonus AD) damage."},
 {slot:"Ability 3",name:"Broken Phantasm",i:"images/archer-emiya/skill-4.webp",meta:[["Type","Targeted Area"],["Cooldown","12s"],["Damage type","Physical"]],d:"Detonates every blade lodged in enemies within 900 range. Each blade deals 60 (+50% AD) physical damage to its host and 50% damage to enemies within 250 units."},
 {slot:"Ultimate",name:"Unlimited Blade Works",i:"images/archer-emiya/skill-5.webp",meta:[["Type","Area"],["Cooldown","100s"],["Damage type","Physical"]],d:"Projects a wasteland of swords in a 650-radius around him for 5s. Enemies inside are slowed 30% and take 40 (+25% AD) physical damage every 0.5s. While inside, Archer gains +30% attack speed and 25% reduced ability cooldowns."}
+]},
+{n:"Lelouch vi Britannia",x:"images/lelouch-vi-britannia/art.webp",c:"images/lelouch-vi-britannia/card.webp",s:17,r:["M"],title:"Zero, the Masked Rebel",spec:"Control, Charm",lane:["Mid","Roam"],d:4,
+ov:"A brilliant strategist who treats every fight like a chess match. His Geass bends enemies to his will while his mind stays three moves ahead. Every command demands eye contact, so he has to land the shot.",
+q:"Every piece will move exactly as I intend.",p:"images/lelouch-vi-britannia/portrait.webp",
+skills:[
+{slot:"Passive",name:"Strategist’s Foresight",i:"images/lelouch-vi-britannia/skill-1.webp",meta:[["Trigger","Enemy champion hit by 2 different abilities within 4s"],["Cooldown","6s per target"]],d:"The target is outmaneuvered: slowed 25% for 1.5s and takes 30 (+20% AP) bonus magic damage."},
+{slot:"Ability 1",name:"Geass: Command",i:"images/lelouch-vi-britannia/skill-2.webp",meta:[["Type","Skillshot"],["Cooldown","10s"],["Damage type","Magic"]],d:"Fires a pulse of Geass (range 700). The first enemy champion hit takes 80 (+55% AP) magic damage and is forced to walk toward Lelouch for 1s, unable to attack or cast."},
+{slot:"Ability 2",name:"Black Knights: Artillery Barrage",i:"images/lelouch-vi-britannia/skill-3.webp",meta:[["Type","Area"],["Cooldown","11s"],["Damage type","Magic"]],d:"Orders an artillery strike on a target location (range 750). After 1s, shells land in a 275-radius, dealing 100 (+65% AP) magic damage."},
+{slot:"Ability 3",name:"Zero’s Escape",i:"images/lelouch-vi-britannia/skill-4.webp",meta:[["Type","Dash"],["Cooldown","13s"],["Damage type","None"]],d:"Dashes 400 units backward, leaving a smoke screen for 2s. Enemies inside the smoke are slowed 20%."},
+{slot:"Ultimate",name:"Absolute Command",i:"images/lelouch-vi-britannia/skill-5.webp",meta:[["Type","Targeted"],["Cooldown","110s"],["Damage type","Magic"]],d:"Locks eyes with an enemy champion within 700 range, seizing control of their movement for 2.5s. They cannot attack or cast, and Lelouch chooses where they walk. When it ends, they take 150 (+80% AP) magic damage."}
 ]}
 ];
 
@@ -242,5 +252,9 @@ const UP={
 "Archer (EMIYA)":{dm:4,to:2,pri:"Physical",rng:"Ranged",res:"Prana",fl:0,
  s:[1190,101,480,50,61,9,0.84,0.036,7,0.8,1.9,0.25,315,1.4,625],
  k:[[7,55,650,0],[14,70,0,0],[12,60,900,250],[100,180,0,650]],
- it:["Counter Guardian’s Mantle","Mantle","Archer only. Rho Aias lasts 1 s longer, and Unlimited Blade Works lasts 1 s longer.",14500]}
+ it:["Counter Guardian’s Mantle","Mantle","Archer only. Rho Aias lasts 1 s longer, and Unlimited Blade Works lasts 1 s longer.",14500]},
+"Lelouch vi Britannia":{dm:4,to:1,pri:"Magic",rng:"Ranged",res:"Geass",fl:0,
+ s:[1070,91,690,94,45,4.2,0.64,0.017,4.5,0.55,2,0.28,308,1.3,540],
+ k:[[10,70,700,0],[11,85,750,275],[13,50,400,0],[110,220,700,0]],
+ it:["Zero’s Mask","Mask","Lelouch only. Strategist’s Foresight needs its two abilities within 6 s instead of 4 s, and Absolute Command lasts 0.5 s longer.",14500]}
 };
