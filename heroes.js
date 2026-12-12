@@ -1,5 +1,5 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
-const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba","Dragon Ball Z","JoJo’s Bizarre Adventure: Stardust Crusaders"];
+const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba","Dragon Ball Z","JoJo’s Bizarre Adventure: Stardust Crusaders","The Rising of the Shield Hero"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
 const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:["Mid","Roam"],d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
@@ -150,6 +150,16 @@ skills:[
 {slot:"Ability 2",name:"Star Finger",i:"images/jotaro-kujo/skill-3.webp",meta:[["Type","Skillshot"],["Cooldown","10s"],["Damage type","Physical"]],d:"Star Platinum extends a finger (range 700) that pierces the first enemy hit for 100 (+70% bonus AD) physical damage and slows them 30% for 1.5s."},
 {slot:"Ability 3",name:"Stand Guard",i:"images/jotaro-kujo/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","14s"],["Damage type","None"]],d:"For 1.5s, Star Platinum guards him: damage from the front is reduced by 50% and the first projectile ability is blocked. He gains +20% attack speed for 2s afterward."},
 {slot:"Ultimate",name:"Star Platinum: The World",i:"images/jotaro-kujo/skill-5.webp",meta:[["Type","Area"],["Cooldown","120s"],["Damage type","Physical"]],d:"Stops time for 2s in a 600-radius around Jotaro. Enemy champions inside are frozen and cannot act, while Jotaro moves and attacks freely. Damage dealt to them is held and applied when time resumes, plus 150 (+100% bonus AD) physical bonus damage."}
+]},
+{n:"Naofumi Iwatani",x:"images/naofumi-iwatani/art.webp",c:"images/naofumi-iwatani/card.webp",s:15,r:["T"],title:"The Shield Hero",spec:"Reflect, Taunt",lane:["Top","Roam"],d:3,
+ov:"A hero with nothing but a shield who turns every blow into an opening. Naofumi soaks damage, locks down threats, and makes anyone who hits him regret it. The longer the fight drags on, the more his curse-fueled rage pays off.",
+q:"A wall doesn't strike first. It just refuses to fall.",p:"images/naofumi-iwatani/portrait.webp",
+skills:[
+{slot:"Passive",name:"Retribution",i:"images/naofumi-iwatani/skill-1.webp",meta:[["Trigger","Being hit by an enemy champion's basic attack"],["Cooldown","None"]],d:"Reflects 20 (+15% bonus armor) physical damage back to the attacker."},
+{slot:"Ability 1",name:"Air Strike Shield",i:"images/naofumi-iwatani/skill-2.webp",meta:[["Type","Skillshot"],["Cooldown","8s"],["Damage type","Physical"]],d:"Launches a floating shield (range 650) that stops at the first enemy hit, dealing 60 (+30% bonus armor) physical damage and slowing them 30% for 1.5s."},
+{slot:"Ability 2",name:"Shield Prison",i:"images/naofumi-iwatani/skill-3.webp",meta:[["Type","Targeted"],["Cooldown","13s"],["Damage type","Magic"]],d:"Traps an enemy champion within 650 range in a cage of shields. After 0.5s, they are rooted for 1.25s and take 70 (+30% bonus armor) magic damage."},
+{slot:"Ability 3",name:"Counter Shield",i:"images/naofumi-iwatani/skill-4.webp",meta:[["Type","Self-buff"],["Cooldown","14s"],["Damage type","Physical"]],d:"Braces behind his shield for 1.5s, taking 40% reduced damage. When it ends, he releases the damage he took during that time as physical damage (max 300) to enemies within 350 units."},
+{slot:"Ultimate",name:"Shield of Rage: Curse Series",i:"images/naofumi-iwatani/skill-5.webp",meta:[["Type","Transformation"],["Cooldown","110s"],["Damage type","Magic"]],d:"Cursed flames burst from his shield, taunting enemy champions within 450 units for 1.25s. For 6s, he gains +60 armor and magic resist and reflects 30% of damage taken as magic damage to the attacker."}
 ]}
 ];
 
@@ -214,5 +224,9 @@ const UP={
 "Jotaro Kujo":{dm:4,to:3,pri:"Physical",rng:"Melee",res:"Spirit",fl:1,
  s:[1510,133,350,20,67,9.8,0.78,0.028,11,1.15,1.8,0.26,312,1.2,250],
  k:[[7,40,450,0],[10,50,700,0],[14,45,0,0],[120,150,0,600]],
- it:["Jotaro’s Gakuran","Uniform","Jotaro only. Star Platinum: The World lasts 0.5 s longer, and Stand Guard reduces frontal damage by 60% instead of 50%.",15000]}
+ it:["Jotaro’s Gakuran","Uniform","Jotaro only. Star Platinum: The World lasts 0.5 s longer, and Stand Guard reduces frontal damage by 60% instead of 50%.",15000]},
+"Naofumi Iwatani":{dm:2,to:5,pri:"Hybrid",rng:"Melee",res:"Resolve",fl:1,
+ s:[1640,150,380,22,50,5.5,0.66,0.018,16,1.5,3.1,0.38,304,1.1,250],
+ k:[[8,45,650,0],[13,60,650,0],[14,50,0,350],[110,120,0,450]],
+ it:["Hero’s Cloak","Cloak","Naofumi only. Counter Shield’s damage cap rises to 400, and Shield of Rage: Curse Series lasts 2 s longer.",14000]}
 };
