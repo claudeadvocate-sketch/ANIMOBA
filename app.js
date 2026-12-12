@@ -52,7 +52,7 @@ function detail(h){
   <div class="hd"><img class="por tall" src="${h.c||h.p}" alt="${esc(h.n)} portrait" tabindex="0" role="button" aria-label="View ${esc(h.n)} art full screen">
   <div><h1>${esc(h.n)}</h1><p class="ttl">${esc(h.title)}</p><div class="tags">${tags}</div>
   <dl class="facts"><div><dt>Series</dt><dd>${esc(S[h.s])}</dd></div><div><dt>Specialties</dt><dd>${esc(h.spec)}</dd></div><div><dt>${lanes(h).length>1?"Lanes":"Lane"}</dt><dd class="ln">${lanes(h).map(l=>`<span class="lnx">${laneIco(l)}${esc(l)}</span>`).join("")}</dd></div><div><dt>Difficulty</dt><dd class="dif" aria-label="${h.d} out of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=h.d?"on":""}" style="--j:${i}"></i>`).join("")}</dd></div>${xf(h)}</dl>
-  <p class="ov">${esc(h.ov)}</p><blockquote>“${esc(h.q)}”</blockquote></div></div>
+  <p class="ov">${esc(h.ov)}</p><blockquote>“${esc(h.q)}”</blockquote>${wpn(h)}</div></div>
   <h2 class="rv">Kit</h2><div class="sel rv" role="tablist" aria-label="Skills">${h.skills.map((k,n)=>`<button type="button" role="tab" class="pick${n?"":" on"}" data-n="${n}" aria-selected="${!n}" aria-label="${esc(k.slot)}: ${esc(k.name)}"><span class="ic"><img src="${k.i}" alt=""></span><b>${esc(k.slot)}</b></button>`).join("")}</div><ol class="kit pickmode">${kit}</ol>${sth(h)}${itm(h)}${related(h)}`;
 }
 function glow(src,el){
@@ -240,6 +240,11 @@ function xf(h){return h.dm?`<div><dt>Damage</dt>${dots("Damage",h.dm)}</div><div
 function rkT(k){return k.rk?`<div class="tw2"><table class="rk"><thead><tr><th></th>${k.rk.lv.map((l,i)=>`<th>Rank ${i+1}<small>LV ${l}</small></th>`).join("")}</tr></thead><tbody>${k.rk.rows.map(r=>`<tr><th>${esc(r[0])}</th>${r[1].map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
 const fv=(v,d,s)=>(+v).toFixed(d)+(s||"");
 function sth(h){return h.stt?`<h2 class="rv">Stats</h2><div class="lvl rv"><label for="lvr">Level <b id="lv">1</b></label><input type="range" id="lvr" min="1" max="25" value="1"></div><div class="tw2 rv"><table class="st"><thead><tr><th>Stat</th><th>At level</th><th>Level 1</th><th>Level 25</th><th>Per level</th></tr></thead><tbody>${h.stt.map(([l,a,g,d,s])=>`<tr><th>${esc(l)}</th><td class="at" data-a="${a}" data-g="${g}" data-d="${d}" data-s="${s||""}">${fv(a,d,s)}</td><td>${fv(a,d,s)}</td><td>${fv(a+24*g,d,s)}</td><td>${g?"+"+(+g.toFixed(3))+(s||""):"—"}</td></tr>`).join("")}</tbody></table></div>`:""}
+function wpn(h){
+  const w=WP[h.n],u=UP[h.n];if(!w)return"";
+  const t=w.i?`<span class="tile"><img src="${w.i}" alt="${esc(w.n)}" loading="lazy" decoding="async"></span>`:`<span class="tile" aria-hidden="true">${esc(w.n[0])}</span>`;
+  return `<div class="itm wpn">${t}<div><small class="lbl">Weapon</small><h3>${esc(w.n)}</h3><small>${esc(w.k)}${u?` · Basic attack: ${esc(u.rng)}, ${u.s[14]} units`:""}</small><p>${esc(w.d)}</p></div></div>`;
+}
 function itm(h){return h.it?`<h2 class="rv">Signature item</h2><div class="itm rv"><span class="tile" aria-hidden="true">${esc(h.it[0][0])}</span><div><h3>${esc(h.it[0])}</h3><small>${esc(h.it[1])}</small><p>${esc(h.it[2])}</p><div class="pr">${h.it[3].toLocaleString("en-US")} gold</div></div></div>`:""}
 $("detail").addEventListener("input",e=>{if(e.target.id!=="lvr")return;const L=+e.target.value;$("lv").textContent=L;$("detail").querySelectorAll(".at").forEach(c=>{c.textContent=(+c.dataset.a+(L-1)*c.dataset.g).toFixed(+c.dataset.d)+c.dataset.s})});
 /* FX4 helpers, copy link, keys, swipe */

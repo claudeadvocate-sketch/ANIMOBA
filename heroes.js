@@ -236,7 +236,7 @@ const UP={
 "Tanjiro Kamado":{dm:3,to:3,pri:"Physical",rng:"Melee",res:"Breath",fl:1,
  s:[1450,128,200,0,64,9.8,.88,.03,9,1,1.8,.26,315,1.6,250],
  k:[[8,25,400,0],[9,30,0,0],[15,40,0,0],[100,80,0,0]],
- it:["Nichirin Blade","Blade","Tanjiro only. Hinokami Kagura lasts 1.5 s longer, and the Sun Halo bursts every 1.5 s instead of every 2 s.",14000]},
+ it:["Hanafuda Earrings","Accessory","Tanjiro only. Hinokami Kagura lasts 1.5 s longer, and the Sun Halo bursts every 1.5 s instead of every 2 s.",14000]},
 "All Might":{dm:4,to:4,pri:"Physical",rng:"Melee",res:"Power",fl:1,
  s:[1550,138,250,0,66,10.2,.78,.028,11,1.1,1.9,.27,310,1.5,250],
  k:[[9,35,650,0],[11,30,450,0],[16,45,0,0],[110,100,750,0]],
@@ -248,11 +248,11 @@ const UP={
 "Frieren":{dm:5,to:2,pri:"Magic",rng:"Ranged",res:"Mana",fl:0,
  s:[1080,92,760,105,46,4.5,0.62,0.018,5,0.6,3.6,0.32,310,1.3,600],
  k:[[7,70,900,0],[9,65,700,0],[14,55,450,0],[110,260,0,600]],
- it:["Frieren’s Staff","Staff","Frieren only. Mana Suppression needs only 3 s without dealing damage, and Century Barrage lasts 0.5 s longer.",14500]},
+ it:["Ruby Earrings","Accessory","Frieren only. Mana Suppression needs only 3 s without dealing damage, and Century Barrage lasts 0.5 s longer.",14500]},
 "Spike Spiegel":{dm:4,to:2,pri:"Physical",rng:"Ranged",res:"Ammo",fl:1,
  s:[1230,104,180,0,62,9,0.92,0.042,8,0.9,1.7,0.25,320,1.6,525],
  k:[[7,20,650,0],[9,15,400,0],[16,35,1100,0],[90,60,700,0]],
- it:["Jericho 941","Firearm","Spike only. Jeet Kune Do’s roundhouse kick knocks back 100 units farther, and Dead or Alive refunds 70% of its cooldown instead of 50%.",14000]},
+ it:["Spike’s Blue Suit","Suit","Spike only. Jeet Kune Do’s roundhouse kick knocks back 100 units farther, and Dead or Alive refunds 70% of its cooldown instead of 50%.",14000]},
 "Aqua":{dm:1,to:3,pri:"Magic",rng:"Ranged",res:"Divinity",fl:0,
  s:[1340,118,680,92,44,4.2,0.6,0.015,8,0.9,3.2,0.33,300,1.2,500],
  k:[[8,55,700,0],[14,75,0,0],[12,85,600,350],[140,240,0,0]],
@@ -285,4 +285,29 @@ const UP={
  s:[1230,106,430,62,56,6,0.72,0.022,7.5,0.85,2.2,0.3,314,1.4,250],
  k:[[9,50,700,0],[11,70,650,250],[13,60,0,500],[150,250,0,700]],
  it:["Subaru’s Tracksuit","Costume","Subaru only. Persistence’s cooldown is 7 s shorter, and Return by Death no longer slows Subaru.",13000]}
+};
+
+// Weapon or basic attack tool for each hero (shown on the hero page).
+// n = name, k = kind, d = short description. Add i:"images/<hero>/weapon.webp" when you have an image.
+const WP={
+"Satoru Gojo":{n:"Cursed Energy",k:"Technique",d:"Gojo flicks compact orbs of cursed energy at his target. The Limitless keeps every shot precise, even from across the lane."},
+"Levi Ackerman":{n:"3D Maneuver Gear",k:"Dual blades",d:"Levi slashes in tight, fast arcs with a blade in each hand, using the gear’s grapples to stay on top of his target. Quick hits and no wasted motion."},
+"Roronoa Zoro":{n:"Three-Sword Style",k:"Triple swords",d:"Zoro fights with a sword in each hand and one in his mouth. Every basic attack is a heavy, sweeping cut that favors trading blows."},
+"Riza Hawkeye":{n:"Sniper Rifle",k:"Rifle",d:"Riza fires single, precise shots from long range. She never wastes a bullet, so patient aim beats fast clicking."},
+"Orihime Inoue":{n:"Tsubaki",k:"Spirit companion",d:"Tsubaki, one of the Shun Shun Rikka, flies out of her hairpin and strikes the target for her. Light, steady damage that keeps Orihime safe at range."},
+"Erza Scarlet":{n:"Requip Blades",k:"Swords",d:"Erza summons a fresh blade from her Requip magic with every swing, cutting in wide, disciplined strokes."},
+"Gaara":{n:"Sand",k:"Sand control",d:"Gaara flings lances of sand from his gourd, reaching targets at mid range without taking a step."},
+"Tanjiro Kamado":{n:"Nichirin Blade",k:"Sword",d:"Tanjiro strikes with rhythmic, flowing cuts, keeping his breathing steady for the next swing."},
+"All Might":{n:"Bare Fists",k:"Unarmed",d:"All Might needs no weapon. Every punch is thrown with his full strength, heavy enough to rattle anyone it lands on."},
+"Killua Zoldyck":{n:"Zoldyck Claws",k:"Claws",d:"Killua hardens his fingertips into claws and tears at his target with blinding speed. Light, fast hits that build his Static stacks."},
+"Frieren":{n:"Mage’s Staff",k:"Staff",d:"Frieren taps out compact bolts of mana from the tip of her staff, calm and efficient. She never rushes a shot."},
+"Spike Spiegel":{n:"Jericho 941",k:"Pistol",d:"Spike fires one-handed from the hip, loose and off-balance on purpose. Every third attack becomes a kick, which keeps enemies guessing."},
+"Aqua":{n:"Holy Water",k:"Water magic",d:"Aqua flicks blessed water at her target. It stings, but she is much better at cheering than at hitting."},
+"Son Goku":{n:"Martial Arts",k:"Unarmed",d:"Goku fights with fast fists and kicks from years of training. He loves a good scrap, and every exchange gets him more fired up."},
+"Jotaro Kujo":{n:"Star Platinum",k:"Stand",d:"Star Platinum throws precise, powerful punches beside Jotaro. Every blow is measured and heavy, and he hardly needs to move."},
+"Naofumi Iwatani":{n:"Legendary Shield",k:"Shield",d:"Naofumi has no weapon but his shield, so he fights with bashes. The damage is low, but he is always at the front of the fight."},
+"Archer (EMIYA)":{n:"Black Bow",k:"Bow",d:"Archer draws a projected bow and fires blades as arrows from long range, tracing a new shot for every target."},
+"Lelouch vi Britannia":{n:"Zero’s Pistol",k:"Pistol",d:"Lelouch rarely wins by force, but he keeps a pistol for when a plan needs a shot. His real weapon is thinking three moves ahead."},
+"Sung Jinwoo":{n:"Shadow Daggers",k:"Twin daggers",d:"Jinwoo fights with a dagger in each hand, slipping between his target and his shadow soldiers. Fast, low strikes that grow stronger as he levels."},
+"Natsuki Subaru":{n:"Scrappy Fists",k:"Unarmed",d:"Subaru has no combat training, so he swings what he has: fists, a track jacket and plenty of nerve. Not elegant, but he does not stop."}
 };

@@ -47,3 +47,8 @@ Double-click `index.html`. Everything works except the colored glow on the cards
 3. If the hero is from a new series, add the series name to the `S` list first and use its position number for `s`.
 
 Keep image files reasonably small (WebP, card around 50 KB, art around 80 KB). Unlike the version published inside Claude, there is no 16 MB page limit here.
+
+## Weapon section
+
+Each hero page shows a weapon card under the quote. The text lives in the `WP` list at the bottom of `heroes.js` (name, kind, short description). The basic attack line (melee or ranged, and its range) is filled in from the hero's stats automatically. To add a picture, save a landscape image (about 400 x 300, WebP) as `images/<hero-name>/weapon.webp` and add `i:"images/<hero-name>/weapon.webp"` to that hero's entry in `WP`. Until then the card shows a letter tile.
+
