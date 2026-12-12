@@ -1,5 +1,5 @@
 // THE ANIMOBA hero data. Add new heroes to the H list below.
-const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba","Dragon Ball Z","JoJo’s Bizarre Adventure: Stardust Crusaders","The Rising of the Shield Hero","Fate/stay night","Code Geass","Solo Leveling"];
+const S=["Jujutsu Kaisen","Attack on Titan","One Piece","Fullmetal Alchemist: Brotherhood","Bleach","Fairy Tail","Naruto","Demon Slayer","My Hero Academia","Hunter x Hunter","Frieren: Beyond Journey’s End","Cowboy Bebop","KonoSuba","Dragon Ball Z","JoJo’s Bizarre Adventure: Stardust Crusaders","The Rising of the Shield Hero","Fate/stay night","Code Geass","Solo Leveling","Re:Zero: Starting Life in Another World"];
 const R={F:["Fighter","--F"],A:["Assassin","--A"],M:["Mage","--M"],T:["Tank","--T"],S:["Support","--S"],K:["Marksman","--K"]};
 const H=[{n:"Satoru Gojo",x:"images/satoru-gojo/art.webp",c:"images/satoru-gojo/card.webp",s:0,r:["M"],title:"The Strongest Sorcerer",spec:"Control, Burst",lane:["Mid","Roam"],d:4,
 ov:"A cocky prodigy who bends space itself, Gojo wins fights by deciding where everyone stands. He pulls enemies in, blasts them apart, and traps whoever is left in his domain. Mastering the Blue-Red combo is what separates a good Gojo from an unbeatable one.",
@@ -190,6 +190,16 @@ skills:[
 {slot:"Ability 2",name:"Shadow Extraction",i:"images/sung-jinwoo/skill-3.webp",meta:[["Type","Summon"],["Cooldown","14s"],["Damage type","Physical"]],d:"Summons a shadow soldier at a target location (range 600) that fights for 8s, striking for 45 (+35% bonus AD) physical damage every 0.75s. If it kills a jungle monster or champion, this cooldown is reduced by 3s."},
 {slot:"Ability 3",name:"Shadow Exchange",i:"images/sung-jinwoo/skill-4.webp",meta:[["Type","Teleport"],["Cooldown","12s"],["Damage type","None"]],d:"Instantly swaps places with his shadow soldier (range 1200). Enemies near his arrival point are slowed 25% for 1.5s."},
 {slot:"Ultimate",name:"Monarch's Domain",i:"images/sung-jinwoo/skill-5.webp",meta:[["Type","Transformation"],["Cooldown","100s"],["Damage type","Physical"]],d:"A dark domain expands around him (600 radius) for 6s. Enemies inside are slowed 30% and take 15% more damage. Jinwoo gains +40% attack speed and 15% lifesteal, and a second shadow soldier joins the fight."}
+]},
+{n:"Natsuki Subaru",x:"images/natsuki-subaru/art.webp",c:"images/natsuki-subaru/card.webp",s:19,r:["S","M"],title:"The Man Who Never Quits",spec:"Rewind, Utility",lane:["Roam","Bot"],d:3,
+ov:"A scrappy outsider with no combat training but the strongest power in the game. Subaru fights through grit, a little help from Beatrice, and a gift for refusing to quit. His rewind turns lost fights into second chances.",
+q:"I'm not strong. I just don't know how to quit.",p:"images/natsuki-subaru/portrait.webp",
+skills:[
+{slot:"Passive",name:"Persistence",i:"images/natsuki-subaru/skill-1.webp",meta:[["Trigger","Taking damage from an enemy champion while below 50% HP"],["Cooldown","25s"]],d:"Gains a 100 (+40% AP) shield for 2s and 20% movement speed."},
+{slot:"Ability 1",name:"Unseen Hand",i:"images/natsuki-subaru/skill-2.webp",meta:[["Type","Skillshot"],["Cooldown","9s"],["Damage type","Magic"]],d:"Invisible hands reach out (range 700), grab the first target hit, and pull it 200 units toward Subaru. Enemies take 70 (+50% AP) magic damage; allies are shielded for 60 (+30% AP) for 2s."},
+{slot:"Ability 2",name:"Beatrice’s Contract: Ice Lances",i:"images/natsuki-subaru/skill-3.webp",meta:[["Type","Area"],["Cooldown","11s"],["Damage type","Magic"]],d:"Beatrice conjures lances of ice at a target location (range 650). After 0.5s, enemies within 250 units take 80 (+55% AP) magic damage and are slowed 30% for 1.5s."},
+{slot:"Ability 3",name:"Rallying Cry",i:"images/natsuki-subaru/skill-4.webp",meta:[["Type","Area"],["Cooldown","13s"],["Damage type","None"]],d:"Shouts words of encouragement. Allies within 500 units gain 15% movement speed and a 60 (+30% AP) shield for 2s."},
+{slot:"Ultimate",name:"Return by Death",i:"images/natsuki-subaru/skill-5.webp",meta:[["Type","Area"],["Cooldown","150s"],["Damage type","None"]],d:"Rewinds Subaru and allied champions within 700 units to the positions and HP they had 4s ago, removing all debuffs. Subaru is then slowed 30% for 3s from the strain."}
 ]}
 ];
 
@@ -270,5 +280,9 @@ const UP={
 "Sung Jinwoo":{dm:5,to:2,pri:"Physical",rng:"Melee",res:"MP",fl:0,
  s:[1275,111,520,58,64,9.4,0.9,0.032,8.5,0.95,1.9,0.27,324,1.5,250],
  k:[[8,40,450,0],[14,80,600,0],[12,55,1200,0],[100,150,0,600]],
- it:["Kasaka’s Venom Fang","Dagger","Sung Jinwoo only. Shadow Extraction’s soldier fights 2 s longer, and each Leveling System stack gives +1.5% bonus AD instead of +1%.",14500]}
+ it:["Kasaka’s Venom Fang","Dagger","Sung Jinwoo only. Shadow Extraction’s soldier fights 2 s longer, and each Leveling System stack gives +1.5% bonus AD instead of +1%.",14500]},
+"Natsuki Subaru":{dm:3,to:2,pri:"Magic",rng:"Melee",res:"Od",fl:0,
+ s:[1230,106,430,62,56,6,0.72,0.022,7.5,0.85,2.2,0.3,314,1.4,250],
+ k:[[9,50,700,0],[11,70,650,250],[13,60,0,500],[150,250,0,700]],
+ it:["Subaru’s Tracksuit","Costume","Subaru only. Persistence’s cooldown is 7 s shorter, and Return by Death no longer slows Subaru.",13000]}
 };
